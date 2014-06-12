@@ -50,3 +50,6 @@ Description: Kura is an inclusive software framework that puts a layer
 </pre>
 
 The entries within the brackets are properties defined in Maven. Pre and post scripts may also be included in the Debian package. These scripts are named preinst, postinst, prerm, postrm and must be located within the control directory.
+
+==Data Set==
+The dataSet element is used to define files to include in the Debian package. In Kura, we include a single zip file that the postinst script unpackages. Within this zip file is the main installer shell script. In Kura, the mapper element is used to prepend "/tmp" to to any files in the data set. This mapper will place the zip file in a tmp directory to be cleaned up after the install.
