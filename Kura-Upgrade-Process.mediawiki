@@ -42,5 +42,3 @@ The ResoureceProcessor implementation should be structured similar to the one us
 
 ==Versioning==
 Kura should begin versioning bundles consistent with [http://www.osgi.org/wiki/uploads/Links/SemanticVersioning.pdf OSGI Semantic Versioning]. For Kura, each manifest file will have the 'Bundle-version', each 'Export-Package', and each 'Import-Package' initialized to '0.2.0'. Each developer will be responsible for updating the major, minor, and micro version numbers consistent with the provider/consumer model outlined in the above OSGI document.
-
-In order to keep the upgrade package size small, we could wrap the gxt 2.4 jar in a bundle instead of putting it in the web bundle. The gwt jar is unlikely to be upgraded and the web bundle would be smaller without the gwt jar inside.
