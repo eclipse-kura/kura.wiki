@@ -1,3 +1,5 @@
+This page aims at comparing footprint of Eclipse Kura with comparable IoT runtime environments.
+
 |                          | Eclipse Kura        | Node-RED                     |
 |--------------------------|---------------------|------------------------------|
 | VM                       | Node.JS             | JVM                          |
