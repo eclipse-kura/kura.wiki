@@ -1,9 +1,10 @@
 This page aims at comparing footprint of Eclipse Kura with comparable IoT runtime environments.
 
-|                          | Eclipse Kura        | Node-RED                     |
-|--------------------------|---------------------|------------------------------|
-| VM                       | Node.JS             | JVM                          |
-| VM footprint (disk)      | 43 MB (node-v5.9.1) | ~15 MB (Oracle JVM compact2) |
-| Runtime footprint (disk) | 62 MB               | 44 MB (Kura 1.4)             |
-| Startup time             | 105MB               | 59 MB                        |
-| Memory footprint (RAM)   | 22 MB               | < 20 MB                      |
+|                          | Eclipse Kura                 | Node-RED            |
+|--------------------------|------------------------------|---------------------|
+| VM                       | JVM                          | Node.JS             |
+| VM footprint (disk)      | ~15 MB (Oracle JVM compact2) | 43 MB (node-v5.9.1) |
+| Runtime footprint (disk) | 44 MB (Kura 1.4)             | 62 MB               |
+| Total footprint (disk)   | 59 MB                        | 105 MB              |
+| Startup time             | ~8 sec                       | ~5 sec              |
+| Memory footprint (RAM)   | < 20 MB                      | 22 MB               |
