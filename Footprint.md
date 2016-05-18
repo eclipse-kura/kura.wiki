@@ -9,7 +9,7 @@ This page aims at comparing footprint of Eclipse Kura with comparable IoT runtim
 | Startup time (on Rasp. Pi 3)| ~8 sec                       | ~5 sec                 |
 | Memory footprint (RAM)      | < 20 MB                      | 50 MB***               |
 
-* - https://packages.debian.org/jessie/nodejs
-** - du -hc /usr/lib/node_modules
-*** - free -h to report free memory, though garbage collection on node.js is completely different algorithm and
+ - * - https://packages.debian.org/jessie/nodejs
+ - ** - du -hc /usr/lib/node_modules
+ - *** - free -h to report free memory, though garbage collection on node.js is completely different algorithm and
 uses whatever free memory it can unless constrained by using --max-old-space-size
