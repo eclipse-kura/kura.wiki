@@ -10,6 +10,6 @@ This page aims at comparing footprint of Eclipse Kura with comparable IoT runtim
 | Memory footprint (RAM)      | < 20 MB                      | 50 MB***               |
 
  - * - https://packages.debian.org/jessie/nodejs
- - ** - du -hc /usr/lib/node_modules
+ - ** - du -hc /usr/lib/node_modules - Includes web server, web socket, mqtt, serial, twitter, email, rss, gpio drivers.
  - *** - free -h to report free memory, though garbage collection on node.js is completely different algorithm and
 uses whatever free memory it can unless constrained by using --max-old-space-size
