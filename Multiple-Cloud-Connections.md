@@ -62,7 +62,7 @@ Kura 2.0 provides a default implementation of the CloudServiceFactory based on t
 original three-layer ``CloudService/DataService/DataTransportService`` cloud stack.
 
 The ``DefaultCloudServiceFactory`` createConfiguration method creates three new configurations
-for the components with the following pids (aka ``component.name`` or ``service.pid`` and informally _Factory ID_):
+for the components with the following pids (aka ``component.name`` or ``service.pid`` and informally _Factory PID_):
 
 * org.eclipse.kura.cloud.CloudService
 * org.eclipse.kura.data.DataService
