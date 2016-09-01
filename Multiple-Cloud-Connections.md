@@ -287,7 +287,7 @@ osgi> comp 26
 ```
 
 
-## Selecting a Connection
+## Selecting a Connection at Build Time
 
 Kura apps can select a specific CloudService by using a target filter in their component definition:
 
@@ -320,3 +320,44 @@ Multiple CloudServiceS can be selected by specifying multiple references:
            interface="org.eclipse.kura.cloud.CloudService"
            target="(kura.service.pid=org.eclipse.kura.cloud.CloudService-2)"/>
 ```
+
+## Selecting a Connection at Runtime
+Kura ``ConfigurableComponent``S allow to configure the desired ``CloudService`` by specifying the Cloud Service reference target property in an attribute definition of its Meta Type.
+
+Let's assume that the component definition of Configurable Component application **does not** specify a target filter for the Cloud Service:
+
+```
+<reference name="CloudService"
+           policy="static"
+           bind="setCloudService"
+           unbind="unsetCloudService"
+           cardinality="1..1"
+           interface="org.eclipse.kura.cloud.CloudService"/>
+```
+
+Without the target filter the component will be satisfied by any one Cloud Service registered in the framework.
+On the other hand hardcoding the target filter in the component definition can be not flexible for some applications.
+In order to allow configuring the Cloud Service target, the cheapest solution is to just add the following attribute definition to the Configurable Component Meta Type:
+
+```
+        <AD id="CloudService.target"  
+            name="CloudService.target"
+            type="String"
+            cardinality="0" 
+            required="true"
+            default="(kura.service.pid=org.eclipse.kura.cloud.CloudService)" 
+            description="The pid (kura.service.pid) of the desired Cloud Service."/>
+
+```
+
+That's it.
+
+The component will be satisfied by the the default Kura Cloud Service pid.
+
+1. If the value of ``CloudService.target`` is modified, for example to **(kura.service.pid=org.eclipse.kura.cloud.CloudService-2)** the component instance will be **deactivated**, a new instance will be created and **activated**.
+2. If any other configuration property is modified **and** the component has a **modified** method, the component will be updated, i.e. its **modified** method will be called.
+
+For example, the Kura ``org.eclipse.kura.example.publisher`` project can be modified adding the above attribute definition to its Meta Type.
+
+**WARNING** This approach has at least a downside: if the ``CloudService.target`` is modified specifying a pid that does not exist, the component instance will be deactivated and deregistered from the Kura Configuration Service.
+This situation can currently only be recovered by a configuration rollback to the previous snapshot.
