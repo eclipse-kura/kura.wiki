@@ -388,7 +388,7 @@ TODO: show the properties through the OSGi console
 
 Specialized ``ConfigurableComponent``S or ``SelfConfiguringComponent``S not wanting to be displayed as generic **Services** in the Kura Web UI can set the following property:
  
-* **kura.ui.service.hide** if not set or set to **false** the configurations of the layers of the CloudServiceFactory will appear in the generic **Services** view of the Web UI like a regular ConfigurableComponent or SelfConfiguringComponent. Otherwise they will be hidden form this view
+* **kura.ui.service.hide** if not set or set to **false** the configurations of the layers of the CloudServiceFactory will appear in the generic **Services** view of the Web UI like a regular ConfigurableComponent or SelfConfiguringComponent. Otherwise they will be hidden from this view
 
 TODO link to reference implementation.
 
