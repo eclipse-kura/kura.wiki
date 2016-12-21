@@ -361,3 +361,35 @@ For example, the Kura ``org.eclipse.kura.example.publisher`` project can be modi
 
 **WARNING** This approach has at least a downside: if the ``CloudService.target`` is modified specifying a pid that does not exist, the component instance will be deactivated and deregistered from the Kura Configuration Service.
 This situation can currently only be recovered by a configuration rollback to the previous snapshot.
+
+##Web UI Cloud Services
+
+As of Kura 2.1.0, cloud connections can be created, deleted and configured from the **Cloud Services** view of the Kura Web UI.
+
+To appear in the **Cloud Services** view, a ``CloudServiceFactory`` provider will make use of some properties.
+
+A ``CloudService`` configuration created through the ``createConfiguration`` method of a ``CloudServiceFactory`` must have the following property:
+
+* **kura.cloud.service.factory.pid** this String property represent the link between a CloudService and its ``CloudServiceFactory``. It must be set to the value of the ``service.pid`` property of the ``CloudServiceFactory`` that has created the CloudService configuration.
+
+TODO: link to reference implementation.
+
+TODO: show the property through the OSGi console
+
+A ``CloudServiceFactory`` provider can set the following service properties:
+
+* **kura.ui.csf.pid.default** this optional String property is used in the **Cloud Services** view as the default/example value of the "Cloud Service Pid" shown when a new connection is created (TODO: add screenshot).
+
+* **kura.ui.csf.pid.regex** this optional String property is used as a validation regex for the value input in the "Cloud Service Pid" text box when a new connection is created in the **Cloud Services** view
+
+TODO: add screenshot.
+
+TODO: show the properties through the OSGi console
+
+Specialized ``ConfigurableComponent``S or ``SelfConfiguringComponent``S not wanting to be displayed as generic **Services** in the Kura Web UI can set the following property:
+ 
+* **kura.ui.service.hide** if not set or set to **false** the configurations of the layers of the CloudServiceFactory will appear in the generic **Services** view of the Web UI like a regular ConfigurableComponent or SelfConfiguringComponent. Otherwise they will be hidden form this view
+
+TODO link to reference implementation.
+
+TODO: show the property through the OSGi console.
