@@ -366,7 +366,7 @@ This situation can currently only be recovered by a configuration rollback to th
 
 As of Kura 2.1.0, cloud connections can be created, deleted and configured from the **Cloud Services** view of the Kura Web UI.
 
-![Cloud Services]( 	 https://s3.amazonaws.com/kura-resources/kura_wiki/cloud_services.png)
+![Cloud Services]( 	 https://s3.amazonaws.com/kura-resources/kura_wiki/cloud_services_2.png)
 
 To appear in the **Cloud Services** view, a ``CloudServiceFactory`` provider will make use of some new properties.
 
@@ -408,7 +408,7 @@ A ``CloudServiceFactory`` provider can set the following component properties:
 
 * **kura.ui.csf.pid.regex** this optional String property is used as a validation regex for the value input in the "Cloud Service Pid" text box when a new connection is created in the **Cloud Services** view.
 
-![Cloud Services New](https://s3.amazonaws.com/kura-resources/kura_wiki/cloud_services_new.png)
+![Cloud Services New](https://s3.amazonaws.com/kura-resources/kura_wiki/cloud_services_new_2.png)
 
 The above properties can be seen inspecting the ``org.eclipse.kura.core.cloud.factory.DefaultCloudServiceFactory`` component through the OSGi console:
 
