@@ -366,17 +366,41 @@ This situation can currently only be recovered by a configuration rollback to th
 
 As of Kura 2.1.0, cloud connections can be created, deleted and configured from the **Cloud Services** view of the Kura Web UI.
 
-To appear in the **Cloud Services** view, a ``CloudServiceFactory`` provider will make use of some properties.
+To appear in the **Cloud Services** view, a ``CloudServiceFactory`` provider will make use of some new properties.
 
-A ``CloudService`` configuration created through the ``createConfiguration`` method of a ``CloudServiceFactory`` must have the following property:
+A ``CloudService`` configuration created through the ``createConfiguration`` method of a ``CloudServiceFactory`` must have the following configuration property:
 
-* **kura.cloud.service.factory.pid** this String property represent the link between a CloudService and its ``CloudServiceFactory``. It must be set to the value of the ``service.pid`` property of the ``CloudServiceFactory`` that has created the CloudService configuration.
+* **kura.cloud.service.factory.pid** this String property represent the relation between a CloudService configuration and its ``CloudServiceFactory``. It must match the value of the ``service.pid`` property of the ``CloudServiceFactory`` that has created the CloudService configuration.
 
-TODO: link to reference implementation.
+TODO: link to ``DefaultCloudServiceFactory`` reference implementation for the KURA_2.1.0_RELEASE tag.
 
-TODO: show the property through the OSGi console
+Specialized ``ConfigurableComponent``S or ``SelfConfiguringComponent``S not wanting to be displayed as generic **Services** in the Kura Web UI can set the following component property:
+ 
+* **kura.ui.service.hide** if not set or set to **false** the configurations of the layers of the CloudServiceFactory will appear in the generic **Services** view of the Web UI like a regular ConfigurableComponent or SelfConfiguringComponent. Otherwise they will be hidden from this view.
 
-A ``CloudServiceFactory`` provider can set the following service properties:
+TODO link to reference implementation.
+
+The above properties can be seen inspecting the ``org.eclipse.kura.cloud.CloudService`` component from the OSGi console:
+
+```
+osgi> comp 8
+	Component[
+	name = org.eclipse.kura.cloud.CloudService
+	...
+	properties = {kura.ui.service.hide=true}
+	...
+]
+Dynamic information :
+  The component is satisfied
+  All component references are satisfied
+  Component configurations :
+    Configuration properties:
+      ...
+      kura.cloud.service.factory.pid = org.eclipse.kura.core.cloud.factory.DefaultCloudServiceFactory
+      ...
+```
+
+A ``CloudServiceFactory`` provider can set the following component properties:
 
 * **kura.ui.csf.pid.default** this optional String property is used in the **Cloud Services** view as the default/example value of the "Cloud Service Pid" shown when a new connection is created (TODO: add screenshot).
 
@@ -384,12 +408,17 @@ A ``CloudServiceFactory`` provider can set the following service properties:
 
 TODO: add screenshot.
 
-TODO: show the properties through the OSGi console
+The above properties can be seen inspecting the ``org.eclipse.kura.core.cloud.factory.DefaultCloudServiceFactory`` component through the OSGi console:
 
-Specialized ``ConfigurableComponent``S or ``SelfConfiguringComponent``S not wanting to be displayed as generic **Services** in the Kura Web UI can set the following property:
- 
-* **kura.ui.service.hide** if not set or set to **false** the configurations of the layers of the CloudServiceFactory will appear in the generic **Services** view of the Web UI like a regular ConfigurableComponent or SelfConfiguringComponent. Otherwise they will be hidden from this view
-
-TODO link to reference implementation.
-
-TODO: show the property through the OSGi console.
+```
+osgi> comp 10
+	Component[
+	name = org.eclipse.kura.core.cloud.factory.DefaultCloudServiceFactory
+	...
+	properties = {service.pid=org.eclipse.kura.core.cloud.factory.DefaultCloudServiceFactory,
+	              kura.ui.csf.pid.regex=org.eclipse.kura.cloud.CloudService\-[a-zA-Z0-9]+,
+	              kura.ui.csf.pid.default=org.eclipse.kura.cloud.CloudService-2,
+	              ...}
+	...
+]
+```
