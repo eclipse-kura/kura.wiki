@@ -406,7 +406,7 @@ A ``CloudServiceFactory`` provider can set the following component properties:
 
 * **kura.ui.csf.pid.default** this optional String property is used in the **Cloud Services** view as the default/example value of the **Cloud Service Pid** shown when a new connection is created.
 
-* **kura.ui.csf.pid.regex** this optional String property is used as a validation regex for the value input in the "Cloud Service Pid" text box when a new connection is created in the **Cloud Services** view.
+* **kura.ui.csf.pid.regex** this optional String property is used as a validation regex for the value input in the **Cloud Service Pid** text box when a new connection is created in the **Cloud Services** view.
 
 ![Cloud Services New](https://s3.amazonaws.com/kura-resources/kura_wiki/cloud_services_new_2.png)
 
