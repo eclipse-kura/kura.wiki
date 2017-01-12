@@ -1,9 +1,1 @@
-Some notes on using Kura on Fedberry 24:
-
-* Download an image from: http://fedberry.org/#download
-* Flash it and boot for the first time
-* Install a few packages Kura requires (as root)
-
-```
-dnf -y install unzip psmisc tar telnet bind iptables iptables-services dhcp hostapd dos2unix usbutils net-tools wireless-tools
-```
+Please have a look at: [kura/distrib/src/main/resources/fedorapi/README.md](https://github.com/eclipse/kura/blob/develop/kura/distrib/src/main/resources/fedorapi/README.md)
