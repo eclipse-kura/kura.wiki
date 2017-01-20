@@ -13,3 +13,5 @@ Adding a new Kura bundle to the Kura distribution requires:
  * Add a start entry to one of the `config` targets
  * Add a zip entry to one of the `jar` targets
  * Add a copy to one of the `jar-win` targets
+* `karaf/features`
+ * Add this bundle with its maven coordinates to one of the features (runtime, core, linux)
