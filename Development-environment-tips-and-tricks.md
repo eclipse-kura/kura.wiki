@@ -1,3 +1,12 @@
+# Table of contents
+1. [Eclipse launch configurations](#eclipse-launch-configurations)
+2. [Installing additional IDE plugins](#installing-additional-IDE-plugins)
+3. [Project builds fail in IDE](#project-builds-fail-in-IDE)
+4. [Running tests with code coverage](#running-tests-with-code-coverage)
+5. [Running integration tests in Eclipse IDE](#running-integration-tests-in-Eclipse-IDE)
+6. [Disappearing test sources directories](#disappearing-test-sources-directories)
+7. [Git hints](#git-hints)
+
 # Eclipse launch configurations
 Shared launch configurations tend to multiply with each project that uses them.
 
@@ -6,25 +15,116 @@ To get rid of the duplicates, set the Common->Save as value to Local file instea
 TODO: screenshots
 
 # Installing additional IDE plugins
-Several plugins that don't come in standard 
+Several plugins don't come pre-installed in the standard Eclipse J2EE distribution and are helpful during various stages in the project lifecycle. They are enumerated below along with their project purpose and installation procedure.
+
 ## Development
-m2e
-mToolkit
+### m2e
+This one is already installed in the newer distributions, but since Maven integration is rather important, it deserves its place here.
+
+m2e Tycho Project Configurator is a plugin in this family that may simplify the work with OSGi dependencies.
+### mToolkit
+The plugin simplifies the connection to the target OSGi framework running on a Kura device. Its most useful features are review of the deployed bundles and ability to deploy new bundles containing Kura plugins.
+
+The instructions for setup are well-described here: http://eclipse.github.io/kura/doc/kura-setup.html.
+
+How to use it? Open Frameworks view, open context menu and select Connect Framework, fill in the details and that's it. Now you can deploy your own bundles and deployment packages using the View's toolbar.
+
 ## Code analysis
-SonarLint
+### SonarLint
+Kura's Maven build uses SonarLint to perform static code analysis. It is also available as an Eclipse IDE plugin. Once installed it will perform analysis on all non-test classes in the workspace and show the results in overview and/or SonarLint Issues view. To analyse test classes, the plugin configuration must be updated not to exclude *Test.* files.
+
+Installation is available on Eclipse marketplace: https://marketplace.eclipse.org/content/sonarlint.
+
 ## Test code coverage
-EclEmma
+### EclEmma
+JaCoCo is used to provide code coverage of tests. Eclipse plugin that uses JaCoCo is EclEmma.
+The plugin offers some configuration, but default settings are usually good enough.
+
+It, too, is available on Eclipse marketplace: https://marketplace.eclipse.org/content/eclemma-java-code-coverage.
 # Project builds fail in IDE
-target definition...
-Maven update
+There are many reasons why a build should fail. A few possibilities (assuming code compiles) are:
+* Target platform doesn't contain all the necessary dependencies
+* Project configuration is out of sync with Maven configuration
+
+If project's Plug-in Dependencies library is empty or doesn't contain the necessary dependencies, one ofthe first checks to do is to verify that the target platform contains all the needed dependencies. It is usually necessary to set target platform at Eclipse IDE start. Go to target-definition project, open the kura*.target file and click on the Set as Target Platform link.
+
+Having done that and build still fails, verify that META-INF/MANIFEST.MF's Import-Package directive contains all necessary packages.
+
+If project configuration is out of sync with Maven's configuration, this will be indicated in the Problems view. Maven->Update Project is the usual solution with a side effect - src/test/* will be removed as source paths. Just add them back and that's it.
+A partially-working solution for this side effect is to add src/test/* to source.. key in build.properties file, but that complicates matters with console builds, so it's not really useful.
+
 # Running tests with code coverage
 ## In IDE
-plugin, configuration, getting rid of colors in editors
+If you installed EclEmma, you are halfway there already. Default configuration is quite good enough, so leave it as is.
+
+How do you run the coverage? Take your existing launcher and run Coverage as... instead of Run or Debug. You have the possibility to add or remove certain source directories from scope, otherwise just run it.
+
+The tests will execute and after a few seconds the sources will be colored based on whether the line has been visited or not. Coverage view will supply some more details.
+
+Having trouble getting rid of the coverage colors in editors? Just remove the coverage session(s) in Coverage view.
+
 ## With Maven/Tycho
-pom updates: variable + argsLine
+Running code coverage tests in console (with Maven) is just a bit more tricky. There are a few settings you must be careful to set:
+* in your main pom.xml you will want to set the name of the variable with jacoco's run arguments (in this case, jacocoArgs):
+```
+<plugin>
+    <groupId>org.jacoco</groupId>
+    <artifactId>jacoco-maven-plugin</artifactId>
+    <version>${jacoco.version}</version>
+    <executions>
+        <execution>
+            <phase>process-test-classes</phase>
+            <goals>
+                <goal>prepare-agent</goal>
+            </goals>
+            <configuration>
+                <propertyName>jacocoArgs</propertyName>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+```
+
+* in your surefire plugin you will want to use this variable:
+```
+<plugin>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <version>2.7.2</version>
+    <executions>
+        <execution>
+            <id>default-test</id>
+            <phase>test</phase>
+            <goals>
+                <goal>test</goal>
+            </goals>
+            <configuration>
+                <argLine>${jacocoArgs}</argLine>
+            </configuration>
+        </execution>
+    </executions>
+    <configuration></configuration>
+</plugin>
+```
+
+or, using tycho-surefire plugin
+```
+<plugins>
+    <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-surefire-plugin</artifactId>
+        <version>${tycho-version}</version>
+        <configuration>
+            <argLine>${jacocoArgs}
+...
+```
+
+If multiple tests are run (even mixed surefire and tycho-surefire runs), the results are concatenated and all of them will be taken into account.
+
 # Running integration tests in Eclipse IDE
 configuration of all Plug-in test settings
+
 # Disappearing test sources directories
 why? avoid it?
+
 # Git hints
 checkout, create branch, synch with upstream, rebasing, stashing, deleting branches
