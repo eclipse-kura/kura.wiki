@@ -1,9 +1,9 @@
 # Table of contents
 1. [Eclipse launch configurations](#eclipse-launch-configurations)
-2. [Installing additional IDE plugins](#installing-additional-IDE-plugins)
-3. [Project builds fail in IDE](#project-builds-fail-in-IDE)
+2. [Installing additional IDE plugins](#installing-additional-ide-plugins)
+3. [Project builds fail in IDE](#project-builds-fail-in-ide)
 4. [Running tests with code coverage](#running-tests-with-code-coverage)
-5. [Running integration tests in Eclipse IDE](#running-integration-tests-in-Eclipse-IDE)
+5. [Running integration tests in Eclipse IDE](#running-integration-tests-in-eclipse-ide)
 6. [Disappearing test sources directories](#disappearing-test-sources-directories)
 7. [Git hints](#git-hints)
 
