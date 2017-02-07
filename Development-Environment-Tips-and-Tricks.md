@@ -142,7 +142,39 @@ Run and if you see lots of output without exceptions, you likely made it work.
 # Disappearing test sources directories
 Maven->Update Project causes src/test/* directories to be removed as source paths. Just add them back and that's it.
 
-If you don't mind these tests only be run in integration phase (actually, integration-test) by tycho-surefire-plugin - instead of surefire-plugin - and deployed in OSGi environment, you can add src/test/java (and src/test/resources) to source.\<library\> (e.g. source..) key in build.properties file. Besides these 2 side effects, there is also duplicated configuration of project classpath and test sources are no longer really considered test sources, but regular sources. Output path cannot be specified here and still be used by tycho.
+If you don't mind these tests only be run in integration phase (actually, integration-test) by tycho-surefire-plugin - instead of surefire-plugin - and deployed in OSGi environment, you can add src/test/java (and src/test/resources) to source.\<library\> (e.g. source..) key in build.properties file. Besides these 2 side effects, there is also duplicated configuration of project classpath and test sources are no longer really considered test sources, but regular sources. Output path cannot be specified here and still be used by Tycho.
 
 # Git hints
-checkout, create branch, synch with upstream, rebasing, stashing, deleting branches
+* Checkout creating a new branch from another:
+`git checkout -b <new branch> <existing branch>`
+
+* Sync branch with upstream/develop branch:
+
+Only run the first time: `git remote add upstream https://github.com/eclipse/kura.git`
+
+Every time:
+```
+git fetch upstream
+git rebase upstream/develop
+git push [-f]
+```
+
+* Squash your commits, whether committed or not:
+
+Make sure that branch is not rebased with others' commits and run
+```
+git rebase -i HEAD~<number of commits>
+```
+
+_pick_ the first commit and _squash_ all the rest. Aggregate the commit message. Push.
+```
+git push -f
+```
+
+* Delete merged branches
+
+Local:
+`git branch -d <branch name>`
+
+You may delete remote branches on GitHub or using
+`git push origin --delete <branch>`
