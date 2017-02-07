@@ -51,7 +51,7 @@ If project's Plug-in Dependencies library is empty or doesn't contain the necess
 Having done that and build still fails, verify that META-INF/MANIFEST.MF's Import-Package directive contains all necessary packages.
 
 If project configuration is out of sync with Maven's configuration, this will be indicated in the Problems view. Maven->Update Project is the usual solution with a side effect - src/test/* will be removed as source paths. Just add them back and that's it.
-A partially-working solution for this side effect is to add src/test/* to source.. key in build.properties file, but that complicates matters with console builds, so it's not really useful.
+A partially-working solution for this side effect is to add src/test/* to source.. key in build.properties file, but that complicates matters with console builds (tests), so it's not that useful. See [Disappearing test sources directories](#disappearing-test-sources-directories) for details.
 
 # Running tests with code coverage
 ## In IDE
@@ -89,7 +89,7 @@ Running code coverage tests in console (with Maven) is just a bit more tricky. T
 ```
 <plugin>
     <artifactId>maven-surefire-plugin</artifactId>
-    <version>2.7.2</version>
+    <version>${version...}</version>
     <executions>
         <execution>
             <id>default-test</id>
@@ -112,19 +112,37 @@ or, using tycho-surefire plugin
     <plugin>
         <groupId>org.eclipse.tycho</groupId>
         <artifactId>tycho-surefire-plugin</artifactId>
-        <version>${tycho-version}</version>
+        <version>${version...}</version>
         <configuration>
             <argLine>${jacocoArgs}
 ...
 ```
 
-If multiple tests are run (even mixed surefire and tycho-surefire runs), the results are concatenated and all of them will be taken into account.
+If multiple separate tests are run (even mixed surefire and tycho-surefire runs), the results are concatenated and all of them will be taken into account.
 
 # Running integration tests in Eclipse IDE
-configuration of all Plug-in test settings
+Run the test as a JUnit Plug-in test.
+
+Test tab settings: You will probably want to run a single test case/class in this way. Make sure to select the right one and that the test runner is JUnit 4.
+
+Main tab settings: Just make sure to Run an application in Headless Mode.
+
+The arguments are where it becomes interesting. Kura services won't run properly unless configured at least a bit. Therefore the following line can be used:
+
+`-Dorg.osgi.service.http.port=8080 -Dkura.configuration=file:///${workspace_loc:org.eclipse.kura.emulator}/src/main/resources/kura.properties -Ddpa.configuration=/tmp/kura/dpa.properties`
+
+The variable that is originally used for pointing to configuration file, ${git_work_tree}, is not really safe as EGit plugin on e.g. Windows refuses to work with this variable and tests cannot be run. The safer option is to point straight to the project in the workspace.
+
+The next thing to set are the plugins that will be deployed and started. For tests where services will be mocked not all should be selected. What to select, then? Your test bundle fragment, definitely, and some you are sure to need. Then press Add Required Plug-ins to add the dependencies. Add additional plugins in this manner until you end up with about 50-90 selected. Set Default Auto-Start to true.
+
+In the Common tab leave Save as set to Local file.
+
+Run and if you see lots of output without exceptions, you likely made it work.
 
 # Disappearing test sources directories
-why? avoid it?
+Maven->Update Project causes src/test/* directories to be removed as source paths. Just add them back and that's it.
+
+If you don't mind these tests only be run in integration phase (actually, integration-test) by tycho-surefire-plugin - instead of surefire-plugin - and deployed in OSGi environment, you can add src/test/java (and src/test/resources) to source.\<library\> (e.g. source..) key in build.properties file. Besides these 2 side effects, there is also duplicated configuration of project classpath and test sources are no longer really considered test sources, but regular sources. Output path cannot be specified here and still be used by tycho.
 
 # Git hints
 checkout, create branch, synch with upstream, rebasing, stashing, deleting branches
