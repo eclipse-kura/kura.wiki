@@ -87,7 +87,7 @@ Import-Package: org.eclipse.kura.cloud;version="[1.1, 1.2)"
 ```
 
 The app and the runtime will work happily together for every version of the ``org.eclipse.kura.cloud`` API package 
-in the range [1.1, 1.2). For example if the org.eclipse.kura.api`` bundle exports the package as follows:
+in the range [1.1, 1.2). For example if the ``org.eclipse.kura.api`` bundle exports the package as follows:
 ```
 Export-Package: org.eclipse.kura.cloud;version="1.1.0"
 ```
@@ -96,7 +96,7 @@ Remember: API, consumers and producers are compiled at different times and distr
 
 At a certain point the ``org.eclipse.kura.cloud`` API package is changed. Depending on the change either the major or the minor version of the package must be updated.
 
-Based on the above rules adding a new method to the CloudService interface (an @ConsumerType type) is compatible with Kura apps but a breaking change for the Kura runtime. Hence the org.eclipse.kura.api`` bundle will export the package with the new version 1.2.0:
+Based on the above rules adding a new method to the ``CloudService`` interface (an ``@ConsumerType`` type) is compatible with Kura apps but a breaking change for the Kura runtime. Hence the ``org.eclipse.kura.api`` bundle will export the package with the new version 1.2.0:
 ```
 Export-Package: org.eclipse.kura.cloud;version="1.2.0"
 ```
@@ -108,8 +108,8 @@ Import-Package: org.eclipse.kura.cloud;version="[1.2, 1.3)"
 Kura apps will not be affected by this change and they don't need to be recompiled or reinstalled.
 
 
-If instead a new method was added to the ``CloudClientListener`` callback interface (an @ConsumerType type), this
-would be a breaking change for consumers (other than providers). Hence the org.eclipse.kura.api`` bundle will export the package with the new version 2.0.0:
+If instead a new method was added to the ``CloudClientListener`` callback interface (an ``@ConsumerType`` type), this
+would be a breaking change for consumers (other than providers). Hence the ``org.eclipse.kura.api`` bundle will export the package with the new version 2.0.0:
 ```
 Export-Package: org.eclipse.kura.cloud;version="2.0.0"
 ```
@@ -122,17 +122,15 @@ Import-Package: org.eclipse.kura.cloud;version="[2.0, 3.0)"
 
 # API Developers
 
-We have shown that, while it's easy to add new methods to an @ProviderType type,
-adding methods to an @ConsumerType type always result in a breaking change for consumers.
+We have shown that, while it's easy to add new methods to an ``@ProviderType`` type, adding methods to an ``@ConsumerType`` type always result in a breaking change for consumers.
 
-Since adding a method to an existing @ConsumerType type is not a good idea, it's better to
-define an entirely new @ConsumerType type with that method.
+Since adding a method to an existing ``@ConsumerType`` type is not a good idea, it's better to define an entirely new ``@ConsumerType`` type with that method when this cannot be avoided.
 If this type is added to an existing package, it represents a MINOR change for that package.
 
-Note that a type which is not annotated is assumed to be an @ConsumerType by the API baseline tool.
+Note that a type which is not annotated is assumed to be an ``@ConsumerType`` by the API baseline tool.
 While this is the safest (and worst-case) assumption, in most of the cases it's wrong.
-@ConsumerType types are rare.
+``@ConsumerType`` types are rare.
 An human is generally able to understand if a type is meant to be implemented by consumers
 from the Javadoc even if the type is not annotated but a tool is not that smart.
 
-So every new type MUST be explicitly annotated either with @ConsumerType or @ProviderType (this is a mandatory check of the API review).
+So every new type MUST be explicitly annotated either with ``@ConsumerType`` or ``@ProviderType`` (this is a mandatory check of the API review).
