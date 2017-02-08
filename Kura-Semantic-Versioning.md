@@ -18,8 +18,7 @@ classes.
 ## Consumers
 Consumers are applications that import an API package to either **use** or **implement** an API.
 Using an API means calling methods of that API. This usage is the most common one.
-Implementing an API means implementing a Java interface of that API. A good example is the Kura CloudClientListener
-callback interface implemented by applications to receive messages and notifications.
+Implementing an API means implementing a Java interface of that API. A good example is the Kura ``CloudClientListener`` callback interface implemented by applications to receive messages and notifications.
 
 ## Providers
 Providers also import an API package but their role is to provide an implementation of that API to the consumers.
@@ -32,31 +31,38 @@ This last point is very important and the key to understand Semantic Versioning.
 
 # Consumer Type
 An API type (interface or class) intended to be implemented or extended consumers.
+
 OSGi R6 defines a special ``@ConsumerType`` annotation to let tools understand the intention.
 This is an alternative approach to the Eclipse ``@noimplement`` or ``@noextend`` Javadoc tags.
+
 In Kura these types are implemented by Kura application bundles or simply _Kura apps_ and
 called by the Kura runtime.
 
 # Provider Type
 An API type (interface or class) **not** intended to be implemented or extended consumers.
+
 OSGi R6 defines an ``@ProviderType`` annotation for this usage.
+
 In Kura these types are OSGi _services_ provided by Kura runtime and used (called) by _Kura apps_.
 
 # API Importers and Exporters
 In OSGi both consumer and provider bundles have to import an API _package_ in their MANIFEST to use or implement (or extend) the API.
+
 Consumer and provider bundles are _importers_.
+
 The API itself can be contained and exported by the same bundle as the provider but more typically is distributed as a separate bundle.
 And since the API, consumers and producers are developed and distributed separately, OSGi uses versions
 for _imports_ and _exports_ to prevent bad things from happening if consumers or providers are not compatible with the API.
 
 # Semantic Versioning Rules
 The rules are straightforward.
+
 1. Consumers will import an API _package_ with a range _[major.minor, major+1.minor)_ where the _major.minor_ is the version of the API _package_ used at compile time to build the consumer
 2. Providers will import an API _package_ with a range _[major.minor, major.minor+1)_ where the _major.minor_ is the version of the API _package_ used at compile time to build the provider
 3. Every time a new version of the API package is released, if the change is such to break compatibility for consumers, its major number is incremented. Otherwise only the minor number is incremented and, as we will see, this result is a breaking change for providers.
 
 The OSGi Semantic Versioning scheme above allows an API to evolve and still remain backward compatible with consumers.
-For example, if a new method is added to an @ProviderType interface, the API consumers will not be affected
+For example, if a new method is added to an ``@ProviderType`` interface, the API consumers will not be affected
 by the change.
 Such a change must be instead considered a breaking change for providers because to
 honor the API contract they must implement the new method.
@@ -65,11 +71,11 @@ In the first case, a breaking change for providers, if the new API was deployed 
 its imports, it will later fail to get a service reference to the provider and the problem will be immediately
 noticed.
 
-What happens if a method is added to an @ConsumerType interface?
+What happens if a method is added to an ``@ConsumerType`` interface?
 This must be considered a breaking change for consumers too.
-If the API only incremented its MINOR number, an old consumer would be resolved.
+If the API only incremented its MINOR number, the import of an old consumer would be resolved.
 However this consumer implements the old interface while a new provider will use the new interface.
-When the provider calls the new method an "NoSuchMethodError" will be thrown (from the provider stack).
+When the provider calls the new method an ``NoSuchMethodError`` will be thrown (from the provider call stack).
 To prevent this, the only sensible thing to do is to increment the API MAJOR number.
 Old consumers will not be able to resolve their import.
 
