@@ -21,21 +21,21 @@ Kura Wires is an application built on top of two new Kura features:
 ## Wire Components provided in Kura 3.0.0-M1
 
 The following components will be provided out of the box with the Kura 3.0.0-M1 installer:
-* Timer, tick every x seconds and start the graph;
-* Publisher, publishes every message received from a Wire (Wire Message). It is configurable in order to use a specific Cloud Service;
-* Subscriber, subscribes to a configurable topic via a specific Cloud Service. It receives a message from a Cloud Platform, wraps it as a Wire Message and sends it through the connected wires to the other components that are part of the Wire Graph;
-* DB Store, allows the storage of Wire Messages into a specific DB table. It has rules for message cleanup and retention;
-* DB Filter, allows the filtering of messages residing in a DB via a proper SQL query. The corresponding messages are sent as Wire Messages to the connected Wire Components;
-* Logger, logs the received messages;
-* Asset, allows the definition of Wire Channels that will be used to communicate with the associated driver instance.
+* **Timer**, tick every x seconds and start the graph;
+* **Publisher**, publishes every message received from a Wire (Wire Message). It is configurable in order to use a specific Cloud Service;
+* **Subscriber**, subscribes to a configurable topic via a specific Cloud Service. It receives a message from a Cloud Platform, wraps it as a Wire Message and sends it through the connected wires to the other components that are part of the Wire Graph;
+* **DB Store**, allows the storage of Wire Messages into a specific DB table. It has rules for message cleanup and retention;
+* **DB Filter**, allows the filtering of messages residing in a DB via a proper SQL query. The corresponding messages are sent as Wire Messages to the connected Wire Components;
+* **Logger**, logs the received messages;
+* **Asset**, allows the definition of Wire Channels that will be used to communicate with the associated driver instance.
 
 ## Wire Drivers
 Wire drivers will be made available in form of Deployment Packages (dp) in the Eclipse Marketplace, in order to ease the deployment in the final Kura devices.
 For some of them, the source code will be available in the [Kura Github Repository](https://github.com/eclipse/kura).
 
 The first drop will see published the:
-* Modbus driver;
-* OPCUA driver.
+* **Modbus driver**;
+* **OPCUA driver**.
 
 ## Additional information
 Additional information about Kura Wires is available at the following resources:
