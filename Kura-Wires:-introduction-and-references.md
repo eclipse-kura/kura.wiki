@@ -32,8 +32,8 @@ Wire drivers will be made available in form of Deployment Packages (dp) in the E
 For some of them, the source code will be available in the [Kura Github Repository](https://github.com/eclipse/kura).
 
 As initial contributions, the following drivers will be available in Eclipse Marketplace:
-* **Modbus driver**;
-* **OPCUA driver**.
+* **Modbus Driver**;
+* **OPCUA Driver**.
 
 ## Additional information
 Additional information about Kura Wires is available at the following resources:
