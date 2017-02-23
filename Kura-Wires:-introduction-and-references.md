@@ -31,7 +31,7 @@ The following components will be provided out of the box with the Kura 3.0.0-M1 
 Wire drivers will be made available in form of Deployment Packages (dp) in the Eclipse Marketplace, in order to ease the deployment in the final Kura devices.
 For some of them, the source code will be available in the [Kura Github Repository](https://github.com/eclipse/kura).
 
-The first drop will see published the:
+As initial contributions, the following drivers will be available in Eclipse Marketplace:
 * **Modbus driver**;
 * **OPCUA driver**.
 
