@@ -14,8 +14,6 @@ Kura Wires is an application built on top of two new Kura features:
 * Drivers, the low-level components responsible for the communication with the sensors and actuators;
 * Assets, an abstraction on top of Kura Drivers that allow the interaction with the underneath drivers in an easy way, by simply specifying "channels". The channel is a logical entity that eases the way to specify what has to be transferred to/from the driver.
 
-![Wires Stack](https://s3.amazonaws.com/kura-resources/Webminar-resources/wires_stack.png)
-
 ![From asset to Driver to Transducers](https://s3.amazonaws.com/kura-resources/Webminar-resources/asset_driver_device.png)
 
 ## Wire Components provided in Kura 3.0.0-M1
