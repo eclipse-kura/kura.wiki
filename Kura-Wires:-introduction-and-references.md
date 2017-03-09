@@ -49,10 +49,9 @@ Additional information about Kura Wires is available at the following resources:
 
 ### Conferences and slides
 * https://www.slideshare.net/eclipsekura/building-iot-mashups-for-industry-40-with-eclipse-kura-and-kura-wires
-* https://www.eclipsecon.org/europe2016/session/industry-40-eclipse-kura?utm_source=twitterfeed&utm_medium=twitter&utm_campaign=ece2016-session-proposals
-* https://www.google.it/url?sa=t&rct=j&q=&esrc=s&source=web&cd=6&cad=rja&uact=8&ved=0ahUKEwi7rMf8xabSAhVDvBQKHQeZBXoQFgg_MAU&url=https%3A%2F%2Fwww.eclipsecon.org%2Feurope2016%2Fsites%2Fdefault%2Ffiles%2Fslides%2FKura_Wires-EclipseCON-2016_1.pptx&usg=AFQjCNEzYHThe7wgz3NCp8p1ZI1TXBCVIA&sig2=2PaVnImQYxsqw71_vMucBQ&bvm=bv.147448319,d.d24
+* https://www.eclipsecon.org/europe2016/session/industry-40-eclipse-kura
+* https://www.eclipsecon.org/europe2016/sites/default/files/slides/Kura_Wires-EclipseCON-2016_1.pptx
 
 ### Youtube
 * https://youtu.be/hIy-Nnt7Etg
 * https://youtu.be/Td5923B26-Q
-
