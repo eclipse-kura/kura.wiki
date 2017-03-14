@@ -25,23 +25,22 @@ Providers also import an API package but their role is to provide an implementat
 An API used by consumers is implemented by providers and viceversa.
 However there is clearly a difference between these roles: there are a few providers of the API, often only one, while
 there are many consumers.
-Also, in an API there are many more interfaces that are mean to be used than those meant to be implemented
+Also, in an API there are many more interfaces that are meant to be used than those meant to be implemented
 by the consumers.
 This last point is very important and the key to understand Semantic Versioning.
 
 # Consumer Type
-An API type (interface or class) intended to be implemented or extended consumers.
+An API type (interface or class) intended to be implemented or extended by consumers.
 
 OSGi R6 defines a special ``@ConsumerType`` annotation to let tools understand the intention.
-This is an alternative approach to the Eclipse ``@noimplement`` or ``@noextend`` Javadoc tags.
 
 In Kura these types are implemented by Kura application bundles or simply _Kura apps_ and
 called by the Kura runtime.
 
 # Provider Type
-An API type (interface or class) **not** intended to be implemented or extended consumers.
+An API type (interface or class) **not** intended to be implemented or extended by consumers.
 
-OSGi R6 defines an ``@ProviderType`` annotation for this usage.
+OSGi R6 defines an ``@ProviderType`` annotation for this usage. This is an alternative approach to the Eclipse ``@noimplement`` or ``@noextend`` Javadoc tags.
 
 In Kura these types are OSGi _services_ provided by Kura runtime and used (called) by _Kura apps_.
 
@@ -57,8 +56,8 @@ for _imports_ and _exports_ to prevent bad things from happening if consumers or
 # Semantic Versioning Rules
 The rules are straightforward.
 
-1. Consumers will import an API _package_ with a range _[major.minor, major+1.minor)_ where the _major.minor_ is the version of the API _package_ used at compile time to build the consumer
-2. Providers will import an API _package_ with a range _[major.minor, major.minor+1)_ where the _major.minor_ is the version of the API _package_ used at compile time to build the provider
+1. Consumers will import an API _package_ with a range _[major.minor, major+1.minor)_ where _major.minor_ is the version of the API _package_ used at compile time to build the consumer
+2. Providers will import an API _package_ with a range _[major.minor, major.minor+1)_ where _major.minor_ is the version of the API _package_ used at compile time to build the provider
 3. Every time a new version of the API package is released, if the change is such to break compatibility for consumers, its major number is incremented. Otherwise only the minor number is incremented and, as we will see, this result is a breaking change for providers.
 
 The OSGi Semantic Versioning scheme above allows an API to evolve and still remain backward compatible with consumers.
@@ -102,7 +101,7 @@ Remember: API, consumers and producers are compiled at different times and distr
 
 At a certain point the ``org.eclipse.kura.cloud`` API package is changed. Depending on the change either the major or the minor version of the package must be updated.
 
-Based on the above rules adding a new method to the ``CloudService`` interface (an ``@ConsumerType`` type) is compatible with Kura apps but a breaking change for the Kura runtime. Hence the ``org.eclipse.kura.api`` bundle will export the package with the new version 1.2.0:
+Based on the above rules adding a new method to the ``CloudService`` interface (an ``@ProviderType`` type) is compatible with Kura apps but a breaking change for the Kura runtime. Hence the ``org.eclipse.kura.api`` bundle will export the package with the new version 1.2.0:
 ```
 Export-Package: org.eclipse.kura.cloud;version="1.2.0"
 ```
