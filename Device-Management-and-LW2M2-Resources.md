@@ -2,7 +2,7 @@
 * http://eclipse.github.io/kura/ref/mqtt-namespace.html
 * https://esf.eurotech.com/docs/provision-esf-devices-with-everyware-cloud
 
-## L2M2M over MQTT Resources
+## LWM2M over MQTT Resources
 * http://e-s-r.net/download/specification/ESR030-LWM2M-MQTT-1.0-A.pdf
 * https://wiki.eclipse.org/images/e/e1/LWM2M_MQTT_EclipseIoTDaysGrenoble.pdf
 * https://github.com/sathipal/lwm2m_over_mqtt
