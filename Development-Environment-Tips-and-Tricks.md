@@ -2,10 +2,11 @@
 1. [Eclipse launch configurations](#eclipse-launch-configurations)
 2. [Installing additional IDE plugins](#installing-additional-ide-plugins)
 3. [Project builds fail in IDE](#project-builds-fail-in-ide)
-4. [Running tests with code coverage](#running-tests-with-code-coverage)
-5. [Running integration tests in Eclipse IDE](#running-integration-tests-in-eclipse-ide)
-6. [Disappearing test sources directories](#disappearing-test-sources-directories)
-7. [Git hints](#git-hints)
+4. [Running unit tests](#running-unit-tests)
+5. [Running tests with code coverage](#running-tests-with-code-coverage)
+6. [Running integration tests in Eclipse IDE](#running-integration-tests-in-eclipse-ide)
+7. [Disappearing test sources directories](#disappearing-test-sources-directories)
+8. [Git hints](#git-hints)
 
 # Eclipse launch configurations
 Shared launch configurations tend to multiply with each project that uses them.
@@ -52,6 +53,53 @@ Having done that and build still fails, verify that META-INF/MANIFEST.MF's Impor
 
 If project configuration is out of sync with Maven's configuration, this will be indicated in the Problems view. Maven->Update Project is the usual solution with a side effect - src/test/* will be removed as source paths. Just add them back and that's it.
 A partially-working solution for this side effect is to add src/test/* to source.. key in build.properties file, but that complicates matters with console builds (tests), so it's not that useful. See [Disappearing test sources directories](#disappearing-test-sources-directories) for details.
+
+# Running unit tests
+## In IDE
+
+* Make sure that src/test/java is added as a source folder
+* Make src/test/java's output directory target/test-classes instead of the default target/classes
+* Run the test class (or package with multiple test classes) as a JUnit test
+
+## With Maven/Tycho
+
+* Make sure that the tests in src/test/java will compile - add maven-compiler-plugin:
+```
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>compiletests</id>
+                        <phase>test-compile</phase>
+                        <goals>
+                            <goal>testCompile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+```
+
+* Make sure that maven will run the tests - add maven-surefire-plugin:
+```
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>2.7.2</version>
+                <executions>
+                    <execution>
+                        <id>default-test</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>test</goal>
+                        </goals>
+                        <configuration>
+                            <argLine>${jacocoArgs}</argLine>
+                        </configuration>
+                    </execution>
+                </executions>
+                <configuration></configuration>
+            </plugin>
+```
 
 # Running tests with code coverage
 ## In IDE
