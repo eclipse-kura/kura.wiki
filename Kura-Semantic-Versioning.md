@@ -42,7 +42,7 @@ An API type (interface or class) **not** intended to be implemented or extended 
 
 OSGi R6 defines an ``@ProviderType`` annotation for this usage. This is an alternative approach to the Eclipse ``@noimplement`` or ``@noextend`` Javadoc tags.
 
-In Kura these types are OSGi _services_ provided by Kura runtime and used (called) by _Kura apps_.
+In Kura these types are OSGi _services_ provided by the Kura runtime and used (called) by _Kura apps_.
 
 # API Importers and Exporters
 In OSGi both consumer and provider bundles have to import an API _package_ in their MANIFEST to use or implement (or extend) the API.
@@ -56,7 +56,7 @@ for _imports_ and _exports_ to prevent bad things from happening if consumers or
 # Semantic Versioning Rules
 The rules are straightforward.
 
-1. Consumers will import an API _package_ with a range _[major.minor, major+1.minor)_ where _major.minor_ is the version of the API _package_ used at compile time to build the consumer
+1. Consumers will import an API _package_ with a range _[major.minor, major+1.0)_ where _major.minor_ is the version of the API _package_ used at compile time to build the consumer
 2. Providers will import an API _package_ with a range _[major.minor, major.minor+1)_ where _major.minor_ is the version of the API _package_ used at compile time to build the provider
 3. Every time a new version of the API package is released, if the change is such to break compatibility for consumers, its major number is incremented. Otherwise only the minor number is incremented and, as we will see, this result is a breaking change for providers.
 
@@ -71,7 +71,7 @@ its imports, it will later fail to get a service reference to the provider and t
 noticed.
 
 What happens if a method is added to an ``@ConsumerType`` interface?
-This must be considered a breaking change for consumers too.
+This must be considered a breaking change for consumers other than providers.
 If the API only incremented its MINOR number, the import of an old consumer would be resolved.
 However this consumer implements the old interface while a new provider will use the new interface.
 When the provider calls the new method an ``NoSuchMethodError`` will be thrown (from the provider call stack).
@@ -97,7 +97,7 @@ in the range [1.1, 1.2). For example if the ``org.eclipse.kura.api`` bundle expo
 Export-Package: org.eclipse.kura.cloud;version="1.1.0"
 ```
 
-Remember: API, consumers and producers are compiled at different times and distributed separately.
+Remember: API, consumers and producers are typically compiled at different times and distributed separately.
 
 At a certain point the ``org.eclipse.kura.cloud`` API package is changed. Depending on the change either the major or the minor version of the package must be updated.
 
