@@ -1,6 +1,6 @@
 The ASSET-V1 namespace allows to perform remote operations on the assets defined on a Kura device.
 
-The requests and responses are represented as base64 encoded JSON arrays placed in the body of the MQTT payload.
+The requests and responses are represented as JSON arrays placed in the body of the MQTT payload.
 
 The namespace includes the following topics:
 
@@ -158,7 +158,7 @@ The name of the channel to be read
 
 ### Response Format
 
-The response is returned as a base64 encoded JSON array placed in the body of the response:
+The response is returned as a JSON array placed in the body of the response:
 
 ```json
 [
