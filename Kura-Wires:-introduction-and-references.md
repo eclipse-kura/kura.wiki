@@ -16,9 +16,9 @@ Kura Wires is an application built on top of two new Kura features:
 
 ![From asset to Driver to Transducers](https://s3.amazonaws.com/kura-resources/Webminar-resources/asset_driver_device.png)
 
-## Wire Components provided in Kura 3.0.0-M1
+## Wire Components provided in Kura 3.0.0
 
-The following components will be provided out of the box with the Kura 3.0.0-M1 installer:
+The following components will be provided out of the box with the Kura 3.0.0 installer:
 * **Timer**, tick every x seconds and start the graph;
 * **Publisher**, publishes every message received from a Wire (Wire Message). It is configurable in order to use a specific Cloud Service;
 * **Subscriber**, subscribes to a configurable topic via a specific Cloud Service. It receives a message from a Cloud Platform, wraps it as a Wire Message and sends it through the connected wires to the other components that are part of the Wire Graph;
