@@ -56,6 +56,6 @@ To support the new workflow we need a minimum of three jobs:
 
 On Eclipse Hudson the _kura-release_ job can use the [Clone Workspace SCM Plugin](http://wiki.hudson-ci.org/display/HUDSON/Clone+Workspace+SCM+Plugin) to only publish/deploy the release candidate artifacts of the last _kura-release-candidate_ build 
 
-# Differences with Anti-GitFlow Model
+# Differences with the Anti-GitFlow Model
 As suggested by Marko Erker we could slightly deviate from the anti-Gitflow model by using the develop branch instead of the master branch. This makes sense because the develop branch has always been used for the next development cycle and people is accustomed to using this branch.
 With this approach the master branch will basically die.
