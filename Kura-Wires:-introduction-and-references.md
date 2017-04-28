@@ -1,6 +1,6 @@
 ## Introduction
 
-Eclipse Kura Wires implements in Kura environment an implementation of the Dataflow Programming model.
+Eclipse Kura Wires provides in Kura environment an implementation of the Dataflow Programming model.
 The Application logic is expressed as a directed graph:
 ![Wire graph](https://s3.amazonaws.com/kura-resources/Webminar-resources/Wire_graph.png)
 The nodes in the graph have inputs and/or outputs, abstract the underlying logics and are highly reusable and portable.
