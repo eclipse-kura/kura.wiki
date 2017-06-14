@@ -198,17 +198,15 @@ http://karaf.apache.org/manual/latest/#_integration_in_the_operating_system_the_
 http://karaf.apache.org/manual/latest/#_configuration
 
 # Startup times
-| Device        | First boot time| Following boot time | Boot time OSGi clean | ESF boot time (with modem) |  
+| Device        | First boot time| Following boot time | Boot time OSGi clean | Kura boot time (with modem) |  
 | ------------- |:--------------:| -------------------:| --------------------:| --------------------------:|
-| 10-11         | 7 min and 30 s | 2 min and 30 s      | 3 min                | 1 min and 30 s             |
-| 20-25         |           55 s |                     |                      |           53 s             |
+| 10-11 (ARM v7 HF)        | 7 min and 30 s | 2 min and 30 s      | 3 min                | 1 min and 30 s             |
+| 20-25 (x86_64)        |           55 s |                     |                      |           53 s             |
 
 # Open items
 - It seems that it's not possible to split the /data folder in order to separate Karaf persistence from OSGi persistence. What we would like is to have Karaf data to persist across reboots, while OSGi persistence kept in /tmp and lost every reboot (that matches our current setup and would help in trying to preserve the emmc);
 - Wrap all Kura bundles into features;
 - Test a network enabled Kura on Karaf;
-- Wrap ESF bundles into Karaf features;
-- Test ESF security on top of Karaf.
 - It seems, for a certain reason, that the database URI is passed instead of being read from kura.properties.
 
 # References:
