@@ -23,6 +23,8 @@ This page describes the features of the H2 database integrated in Kura and provi
 
 * **Basic credential management**: The current implementation allows to change the password of the admin DB user from the Kura Web UI. This allows to restrict access to existing database instances.
 
+The DataService and all the core Kura components that use database functionalities will use H2 by default. There is no support for migrating an old HSQLDB database to H2.
+
 ### Limitations
 
 * **Private in-memory instances**: Only named in-memory instances are supported (e.g. `jdbc:h2:mem:<dbname>`, where `<dbname>` is not the empty string), private instances represented by the `jdbc:h2:mem:` URL are currently not supported.
