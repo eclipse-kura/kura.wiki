@@ -10,6 +10,7 @@ This page describes the features of the H2 database integrated in Kura and provi
   * [Enabling the TCP Server](#enabling-the-tcp-server)
   * [Using the Web console](#using-the-web-console)
   * [Changing the password](#changing-the-password)
+* [Persistence Modes](#persistence-modes)
 
 ### Supported Features
 
@@ -42,7 +43,7 @@ The DataService and all the core Kura components that use database functionaliti
 ![Instance configuration](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/h2-usage/instance_config.png)
 4. Change the settings if needed and the click **Apply**.
 
-For more information about the DB URL format see http://www.h2database.com/html/features.html.
+For more information about the DB URL format see http://www.h2database.com/html/features.html and [Persistence Modes](#persistence-modes).
 
 > It is not possible to create different DB instances that manage the same DB url. When creating a new instance please make sure that the URL specified in the **db.connector.url** field is not managed by another instance.
 
@@ -109,3 +110,40 @@ The TCP server is disabled by default, it can be enabled performing the followin
 2. Enter the new password in the **db.password** field.
 
 3. Click **Apply**.
+
+### Persistence Modes
+
+#### In memory
+
+An in-memory database instance can be created using the following URL structure: `jdbc:h2:mem:<dbname>`, where `<dbname>` is a non-empty string that represents the database name.
+This configuration is suggested for database instances that are frequently updated.
+Examples:
+
+* `jdbc:h2:mem:kuradb`
+* `jdbc:h2:mem:mydb`
+
+The default database instance is in-memory by default and uses the `jdbc:h2:mem:kuradb` URL.
+
+#### Most persistent
+
+A persistent database instance can be created using the `jdbc:h2:file:<dbpath>`, where `<dbpath>` is a non-empty string that represents the database path.
+
+If no URL parameters are supplied the database will enable the transaction log by default. The transaction log is used to restore the database to a consistent state after a crash or power failure. This provides good protection against data losses but causes a lot of writes to the storage device, reducing both performance and the lifetime of flash-based storage devices.
+
+This configuration is suggested for database instances that are rarely updated.
+Examples: 
+
+* `jdbc:h2:file:/opt/db/mydb`
+
+> Make sure to use absolute paths in the db URL since H2 does not support db paths relative to the working directory
+
+#### Mostly persistent
+
+The transaction log can be disabled by appending the `LOG=0` parameter to the DB URL. In this way it is possible to reduce the stress on the underlying storage device and increase performance, at the expense of a higher probability of losing data in case of power failure.
+
+In order to reduce the probability of data losses the H2DbService performs periodic checkpoints on the database. A checkpoint forces all pending modifications to be committed to the storage device. The interval in seconds between two consecutive checkpoints can be configured using the **db.checkpoint.interval.seconds** property.
+
+This configuration is suggested for database instances with intermediate update rates.
+Examples: 
+
+* `jdbc:h2:file:/opt/db/mydb;LOG=0`
