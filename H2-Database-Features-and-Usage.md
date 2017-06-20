@@ -14,7 +14,8 @@ This page describes the features of the H2 database integrated in Kura and provi
 
 ### Supported Features
 
-* **Persistence modes**: The H2 implementation currently supports in-memory and file-based database instances.
+* **Persistence modes**: The H2 implementation currently supports in-memory and file-based database instances. See 
+[Persistence Modes](#persistence-modes) for more details.
 
 * **Multiple database instances**: It is possible to create and configure multiple database instances from the Kura Web UI, these instances can be selectively consumed by applications. A default database instance is created automatically.
 
