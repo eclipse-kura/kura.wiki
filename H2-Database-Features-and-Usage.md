@@ -1,5 +1,3 @@
-# H2 Database Features and Usage
-
 This page describes the features of the H2 database integrated in Kura and provides some basic information about its usage.
 
 * [Supported features](#supported-Features)
