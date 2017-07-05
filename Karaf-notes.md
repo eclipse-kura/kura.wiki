@@ -1,8 +1,12 @@
 # Clean Karaf and OSGi state
 http://karaf.apache.org/manual/latest/#_cleaning_the_karaf_state
+
 http://karaf.apache.org/manual/latest/#_start
+
 http://karaf.apache.org/manual/latest/#_stop
+
 https://developer.jboss.org/thread/242208?_sscc=t
+
 https://community.openhab.org/t/howto-manage-openhab-2-configurations/15940
 
 # Minimal vs Standard
@@ -211,8 +215,13 @@ http://karaf.apache.org/manual/latest/#_configuration
 
 # References:
 http://karaf.apache.org/manual/latest/#_using_apache_karaf_binary_distributions
+
 http://karaf.apache.org/manual/latest/#_maven_assembly
+
 https://github.com/apache/karaf/blob/master/assemblies/apache-karaf-minimal/pom.xml
+
 https://community.openhab.org/t/howto-manage-openhab-2-configurations/15940
+
 http://www.javajirawat.com/2015/09/how-to-build-offline-karaf-server.html
+
 https://karaf.apache.org/manual/latest/
