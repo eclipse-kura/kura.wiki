@@ -1,4 +1,10 @@
 # Clean Karaf and OSGi state
+The clean Karaf start is highly suggested in order to clean the Container persistency state and have an environment clean that can be restored using the Kura Snapshots.
+It seems that many other projects that use Karaf, have a look at the OpenHab reference, suggest the clean start in order to prevent configurations mismatches during a successive start. 
+Also during the various tests with Kura that sort of mismatches were seen and caused the wrong startup of the environment.
+
+By the way, as can be seen in the Startup times section, the drawback of this option is really limited in terms of additional startup time taken.
+
 http://karaf.apache.org/manual/latest/#_cleaning_the_karaf_state
 
 http://karaf.apache.org/manual/latest/#_start
