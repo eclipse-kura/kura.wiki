@@ -202,6 +202,12 @@ http://karaf.apache.org/manual/latest/#_integration_in_the_operating_system_the_
 http://karaf.apache.org/manual/latest/#_configuration
 
 # Startup times
+Startup times are taken from a booted Linux host invoking the Karaf startup and waiting until the Kura Web UI has booted.
+
+## Devices used:
+- ReliaGATE 10-11: TI AM3352 800MHz, 1 core Cortex-A8, with 512MB of DDR3 RAM, 4GB of eMMC
+- ReliaGATE 20-25: Intel E3827, 1.75GHz Dual core, 2GB, 1333MHz, DDR3L ECC, 8GB eMMC
+
 | Device        | First boot time| Following boot time | Boot time OSGi clean | Kura boot time (with modem) |  
 | ------------- |:--------------:| -------------------:| --------------------:| --------------------------:|
 | 10-11 (ARM v7 HF)        | 7 min and 30 s | 2 min and 30 s      | 3 min                | 1 min and 30 s             |
