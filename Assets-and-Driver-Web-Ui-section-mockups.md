@@ -70,3 +70,31 @@ It will be possible to review and modify both the asset and the attached driver 
 ### Driver and asset creation dialogs
 
 ![dialogs](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/assets-drivers-ui-mockups/dialogs.png)
+
+## Update 11-07-2017
+
+#### Proposal 4
+
+This proposal allows partial sharing of **BaseAsset** and **WireAsset** instances between the new section and the Wire Composer with no changes to existing code, and also takes into account the new requirement of being able to read/write channel values form the Web UI.
+
+![proposal 4](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/assets-drivers-ui-mockups/drivers_and_assets_4.png)
+
+This mockup is derived from proposal #1 with the following change: a new level will be added to the tree view that allows to choose between the following two views, that will be shown on the right panel.
+
+* **Config**: Allows to edit the Asset channel configuration.
+* **Data**: Allows to read/write values from/to the existing channels. This view will contain a table that shows, for each channel defined, the channel name, type, and value type. The **Value** column will contain for each channel a text box that show the data values obtained from the assets and allows to specify new values for READ_WRITE or WRITE channels.
+
+  Reading channel values will be triggered by clicking on the **Refresh** button, writing values will can be performed by clicking on the **Apply** button.
+
+The new Drivers and Assets section allows to perform the following operations, depending on the Asset implementation:
+
+|    |  **Visible** |  **Edit config** | **Read/Write data**  | **Create**  | **Delete** |
+|---|---|---|---|---|---| 
+| **BaseAsset**  | yes | yes | yes |  yes | yes | 
+| **WireAsset** | yes | yes | yes |  no | no
+
+The Drivers and Assets view will only allow to create and delete **BaseAsset** instances that will be usable by Java applications and from the cloud using the Asset Cloudlet. The created **BaseAsset** instances will not be available in the Wire Composer.
+
+It will not be possible to create and delete **WireAsset** instances from the Drivers and Assets view, this operation can only be performed from the Wire Composer.
+
+In the first implementation of this proposal it will not be possible to directly use a **BaseAsset** instance created in the Assets and Drivers section inside a Wire Graph. In order to do this a new **WireAsset** must be created and the desired **BaseAsset** configuration must be manually copied.
