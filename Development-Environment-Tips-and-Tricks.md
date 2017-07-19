@@ -13,7 +13,10 @@ Shared launch configurations tend to multiply with each project that uses them.
 
 To get rid of the duplicates, set the Common->Save as value to Local file instead of Shared file.
 
-TODO: screenshots
+So, replace
+[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/shared_config.png|alt=Shared configuration]]
+with
+[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/local_config.png|alt=Local configuration]]
 
 # Installing additional IDE plugins
 Several plugins don't come pre-installed in the standard Eclipse J2EE distribution and are helpful during various stages in the project lifecycle. They are enumerated below along with their project purpose and installation procedure.
@@ -23,6 +26,7 @@ Several plugins don't come pre-installed in the standard Eclipse J2EE distributi
 This one is already installed in the newer distributions, but since Maven integration is rather important, it deserves its place here.
 
 m2e Tycho Project Configurator is a plugin in this family that may simplify the work with OSGi dependencies.
+
 ### mToolkit
 The plugin simplifies the connection to the target OSGi framework running on a Kura device. Its most useful features are review of the deployed bundles and ability to deploy new bundles containing Kura plugins.
 
@@ -42,12 +46,15 @@ JaCoCo is used to provide code coverage of tests. Eclipse plugin that uses JaCoC
 The plugin offers some configuration, but default settings are usually good enough.
 
 It, too, is available on Eclipse marketplace: https://marketplace.eclipse.org/content/eclemma-java-code-coverage.
+
 # Project builds fail in IDE
 There are many reasons why a build should fail. A few possibilities (assuming code compiles) are:
 * Target platform doesn't contain all the necessary dependencies
 * Project configuration is out of sync with Maven configuration
 
-If project's Plug-in Dependencies library is empty or doesn't contain the necessary dependencies, one ofthe first checks to do is to verify that the target platform contains all the needed dependencies. It is usually necessary to set target platform at Eclipse IDE start. Go to target-definition project, open the kura*.target file and click on the Set as Target Platform link.
+If project's Plug-in Dependencies library is empty or doesn't contain the necessary dependencies, one of the first checks to do is to verify that the target platform contains all the needed dependencies. It is usually necessary to set target platform at Eclipse IDE start. Go to target-definition project, open the kura*.target file and click on the Set as Target Platform link.
+
+[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/target_definition.png|alt=Set as Active Target Platform]]
 
 Having done that and build still fails, verify that META-INF/MANIFEST.MF's Import-Package directive contains all necessary packages.
 
@@ -59,7 +66,10 @@ A partially-working solution for this side effect is to add src/test/* to source
 
 * Make sure that src/test/java is added as a source folder
 * Make src/test/java's output directory target/test-classes instead of the default target/classes
+[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/build_path_main.png|alt=Only src/main/java]]
+[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/build_path_test.png|alt=With src/test]]
 * Run the test class (or package with multiple test classes) as a JUnit test
+[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/runas_junit.png|alt=Run as JUnit test]]
 
 ## With Maven/Tycho
 
