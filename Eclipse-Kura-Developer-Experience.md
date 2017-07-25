@@ -46,7 +46,7 @@ Cons:
 The new method for installing the Eclipse IDE is through an installer based on
 Oomph. This installer can not only install the IDE, but also install pre-defined software projects
 based on setup files. Jens added a setup to the Kura repo that allows for setting up either a
-developer environment or user environment. Instructions for using Oomph can be found
+developer environment or user environment. The latter is under development and cannot run Kura emulator with GUI support, yet. Instructions for using Oomph can be found
 [here](https://wiki.eclipse.org/Kura/Getting_Started#For_the_Eclipse_Installer_based_setup_2).
 
 Pros:
