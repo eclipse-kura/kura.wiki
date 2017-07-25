@@ -14,8 +14,11 @@ Shared launch configurations tend to multiply with each project that uses them.
 To get rid of the duplicates, set the Common->Save as value to Local file instead of Shared file.
 
 So, replace
+
 [[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/shared_config.png|alt=Shared configuration]]
+
 with
+
 [[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/local_config.png|alt=Local configuration]]
 
 # Installing additional IDE plugins
