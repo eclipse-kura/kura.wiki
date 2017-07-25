@@ -27,7 +27,7 @@ The Timer component will periodically emit a wire envelope containing a property
 
 3. Start the H2 server
 
-Configure the **H2DbServer** component to start in TCP mode as follows:
+Create a new `H2DbServer` instance and configure it to start in TCP mode as follows:
 
   * **db.server.enabled** : `true`
   * **db.server.type** : `TCP`
