@@ -1,0 +1,1 @@
+Please have a look at: [kura/distrib/src/main/resources/fedora/README.md](https://github.com/eclipse/kura/blob/develop/kura/distrib/src/main/resources/fedorapi/README.md)
