@@ -209,3 +209,25 @@ The actual encoding of these parameters inside the messages depends on the parti
 The fact that set of Cloudlet parameters is roughly the same involved in current Cloudlet calls allows existing Cloudlet based applications to continue to work without changes to the protocol.
 
  Some changes to the Cloudlet implementation will be necessary to align to the new API, but it should not be necessary to change external applications that interface to the Cloudlet.
+
+### Web UI mockups
+
+The mockups below illustrate some possible modifications to CloudServices Web UI section to support creation of Publisher and Subscriber instances in a more convenient way for the user.
+
+#### Proposal 1
+
+![](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/publisher-subscriber-ui-refactor/CloudChanges_p1-1.png)
+
+![](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/publisher-subscriber-ui-refactor/CloudChanges_p1-2.png)
+
+#### Proposal 2
+
+![](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/publisher-subscriber-ui-refactor/CloudChanges_p2-1.png)
+
+![](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/publisher-subscriber-ui-refactor/CloudChanges_p2-2.png)
+
+#### Proposal 3
+
+![](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/publisher-subscriber-ui-refactor/CloudChanges_p3.png)
+
+![](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/publisher-subscriber-ui-refactor/CloudChanges_p3+copy.png)
