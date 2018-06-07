@@ -81,7 +81,7 @@ The same flow using publishers will look like this:
 5. The application publishes through the publisher without having to care about message destination.
 
 The new flow requires the user to perform some more configuration steps, and makes application logic more simple.
-Some Web UI changes can be considered in order to make user the process as simple as possible for the user.
+Some Web UI changes can be considered in order to make the process as simple as possible for the user.
 
 The fact that an application is not required to specify publishing topic is good for portability but might be a problem for some applications that need to programmatically construct publishing topic and encode some information on it.
 
