@@ -7,7 +7,7 @@ For example the CloudClient enforces the following topic structure for published
 
 where `<app-topic>` can be programmatically chosen by the user.
 
-This structure might be too restrictive for some platforms like AWS, where there is no constraint for publishing topics or might leave too much freedom to the user on some other platforms, like Azure or Cumulocity, where publishing can be performed only on a small set of well defined topics.
+This structure might be too restrictive for some platforms like AWS, where there is no constraint for publishing topics or might leave too much user freedom on some other platforms, like Azure or Cumulocity, where publishing can be performed only on a small set of well defined topics.
 
 Publishing and subscribing on these platforms using a CloudClient might still be possible, but the end user API will feel not so natural.
 
