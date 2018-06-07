@@ -22,8 +22,6 @@ public int publish(
   boolean retain) throws KuraException;
 ```
 
-Using other protocols besides MQTT with a CloudClient can be quite difficult, if not impossible.
-
 The fact that the user can specify the MQTT topic in the `publish()`  method above can
 also compromise application portability across cloud platforms: as previously stated publishing on a specific topic might be allowed on some platforms and prohibited on others.
 
