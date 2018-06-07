@@ -1,5 +1,5 @@
 Kura CloudService and CloudClient APIs are currently quite tied to the Kapua conventions and might not be suitable to support other cloud platforms.
-For example the CloudClient enforces the following structure to the topic for published data messages:
+For example the CloudClient enforces the following topic structure for published data messages:
 
 ```
 #account-name/#device-id/#app-id/<app-topic>
