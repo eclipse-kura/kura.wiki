@@ -208,6 +208,59 @@ The fact that set of Cloudlet parameters is roughly the same involved in current
 
 Some changes to the Cloudlet implementation will be necessary to align to the new API, but it should not be necessary to change external applications that interface to the Cloudlet.
 
+### Class Diagrams
+
+![](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/publisher-subscriber-ui-refactor/pub-sub-diagram.png)
+
+The diagram above shows the interaction between the components of a possible cloud stack that implement the new APIs. The cloud platform considered for the example uses MQTT as transport protocol and does not enforce any particular encoding for the payload.
+
+The `CloudConnectionService` interface defines a component responsible of managing a single cloud connection. This interface provides public API methods for connecting, disconnecting and checking connection state.
+
+The `Publisher` and `Subscriber` implementations should provide the user some way to bind them to a `CloudConnectionService` instance, this allows to select the cloud connection to be used for publishing and subscribing. This can be done for example using a configuration property specifying the pid of the `CloudConnectionServiceImpl` instance.
+
+The implementations of `CloudConnectionService`, `Publisher` and `Subscriber` components for a specific cloud platform will likely know each other, and can make use of internal APIs for publishing and subscribing.
+For example in the diagram above, the `CloudConnectionServiceImpl` implementation class provides a non-API platform specific `publish()` method that can be used by the `PublisherImpl` instances to publish their messages.
+The parameters of this internal publish method are platform dependent, in the example illustrated by the diagram above, since the platform uses MQTT, the method allows to specify a MQTT topic as a string.
+
+The `KuraPayloadEncoder` and `KuraPayloadDecoder` interfaces provide a way for defining reusable payload encoders and decoders. (e.g KuraProtobufPayloadEncoder, JsonPayloadEncoder... )
+
+Since in this case the cloud platform does not enforce any particular format for the payload, the `CloudConnectionServiceImpl` implementation provides a configuration option that allows the user to choose the payload encoders and decoders to be used.
+
+If the platform enforces a particular format for the payload, the cloud stack should not allow the user to select payload encoding.
+
+![](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/publisher-subscriber-ui-refactor/Cloudlet.png)
+
+The diagram above illustrates the Cloudlet related APIs.
+
+The `CommandCloudApp` component represents a Cloudlet implementation, (in this case the CommandService cloudlet). The component does not extend the `Cloudlet` base class anymore but just implements `CloudletInterface`.
+
+The `CommandCloudApp` found and registered itself to a `CloudletService`.
+
+The implementation of the `CloudletService`, `CloudletServiceImpl` is cloud platform specific and part is of the components of the stack for that platform.
+The `CloudletServiceImpl` component is bound in some way to a `CloudletConnectionServiceImpl` of the same stack (`CloudletServiceImpl` and `CloudletConnectionServiceImpl` might also be the same component as well).
+
+![](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/publisher-subscriber-ui-refactor/CloudConnectionServiceFactory.png)
+
+The diagram above illustrates the way in which `CloudConnectionServiceImpl` instances are created through an implementation of `CloudConnectionServiceFactory`, the relationship between  `CloudConnectionServiceFactory` and `CloudConnectionService` is similar to the one between `CloudServiceFactory` and `CloudService`.
+
+Depending on the cloud platform, managing a single connection might require more components than a single `CloudConnectionService` implementation instance. For example a DataService and an MQTTDataTransport.
+
+The `CloudConnectionServiceFactory` implementation provides the `createConfiguration()` method that is responsible of instantiating the `CloudConnectionServiceImpl` instance and the other components necessary for managing a cloud connection given the pid of the `CloudConnectionService`.
+
+The `deleteConfiguration()` method can be used for destroying a `CloudConnectionService` instance and the other associated components instantiated by `createConfiguration()`.
+
+The `getStackComponentPids()` method returns the pids of all components created by `createConfiguration()` that are `ConfigurableComponents` and are associated with the `CloudConnectionService` with the given pid. This allows the Web UI to display these configurations in a dedicated section.
+
+`getManagedCloudConnectionPids()` returns the list of `CloudConnectionService` pids instantiated by the given factory.
+
+In order to implement a cloud stack using the new APIs, the following components should be implemented:
+
+- **CloudConnectionService**: mandatory
+- **CloudConnectionServiceFactory**: mandatory
+- **Publisher**: optional, needs to be implemented to allow publishing, it is also possible to provide more than one publisher implementation inside a single cloud stack
+- **Subscriber**: optional, needs to be implemented to allow subscribing, it is also possible to provide more than one subscriber implementation inside a single cloud stack
+- **CloudletService**: optional, needs to be implemented to allow using the Cloudlets from the specific cloud platform.
+
 ### Web UI mockups
 
 The mockups below illustrate some possible modifications to CloudServices Web UI section to support creation of Publisher and Subscriber instances in a more convenient way for the user.
@@ -229,51 +282,3 @@ The mockups below illustrate some possible modifications to CloudServices Web UI
 ![](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/publisher-subscriber-ui-refactor/CloudChanges_p3.png)
 
 ![](https://s3-us-west-2.amazonaws.com/kura-repo/kura-github-wiki-images/publisher-subscriber-ui-refactor/CloudChanges_p3+copy.png)
-
-### Class diagrams
-
-The diagram above shows the interaction between the components of a possible cloud stack that implement the new APIs. The cloud platform considered for the example uses MQTT as transport protocol and does not enforce any particular encoding for the payload.
-
-The `CloudConnectionService` interface defines a component responsible of managing a single cloud connection. This interface provides public API methods for connecting, disconnecting and checking connection state.
-
-The `Publisher` and `Subscriber` implementations should provide the user some way to bind them to a `CloudConnectionService` instance, this allows to select the cloud connection to be used for publishing and subscribing. This can be done for example using a configuration property specifying the pid of the `CloudConnectionServiceImpl` instance.
-
-The implementations of `CloudConnectionService`, `Publisher` and `Subscriber` components for a specific cloud platform will likely know each other, and can make use of internal APIs for publishing and subscribing.
-For example in the diagram above, the `CloudConnectionServiceImpl` implementation class provides a non-API platform specific `publish()` method that can be used by the `PublisherImpl` instances to publish their messages.
-The parameters of this internal publish method are platform dependent, in the example illustrated by the diagram above, since the platform uses MQTT, the method allows to specify a MQTT topic as a string.
-
-The `KuraPayloadEncoder` and `KuraPayloadDecoder` interfaces provide a way for defining reusable payload encoders and decoders. (e.g KuraProtobufPayloadEncoder, JsonPayloadEncoder... )
-
-Since in this case the cloud platform does not enforce any particular format for the payload, the `CloudConnectionServiceImpl` implementation provides a configuration option that allows the user to choose the payload encoders and decoders to be used.
-
-If the platform enforces a particular format for the payload, the cloud stack should not allow the user to select payload encoding.
-
-The diagram above illustrates the Cloudlet related APIs.
-
-The `CommandCloudApp` component represents a Cloudlet implementation, (in this case the CommandService cloudlet). The component does not extend the `Cloudlet` base class anymore but just implements `CloudletInterface`.
-
-The `CommandCloudApp` found and registered itself to a `CloudletService`.
-
-The implementation of the `CloudletService`, `CloudletServiceImpl` is cloud platform specific and part is of the components of the stack for that platform.
-The `CloudletServiceImpl` component is bound in some way to a `CloudletConnectionServiceImpl` of the same stack (`CloudletServiceImpl` and `CloudletConnectionServiceImpl` might also be the same component as well).
-
-
-The diagram above illustrates the way in which `CloudConnectionServiceImpl` instances are created through an implementation of `CloudConnectionServiceFactory`, the relationship between  `CloudConnectionServiceFactory` and `CloudConnectionService` is similar to the one between `CloudServiceFactory` and `CloudService`.
-
-Depending on the cloud platform, managing a single connection might require more components than a single `CloudConnectionService` implementation instance. For example a DataService and an MQTTDataTransport.
-
-The `CloudConnectionServiceFactory` implementation provides the `createConfiguration()` method that is responsible of instantiating the `CloudConnectionServiceImpl` instance and the other components necessary for managing a cloud connection given the pid of the `CloudConnectionService`.
-
-The `deleteConfiguration()` method can be used for destroying a `CloudConnectionService` instance and the other associated components instantiated by `createConfiguration()`.
-
-The `getStackComponentPids()` method returns the pids of all components created by `createConfiguration()` that are `ConfigurableComponents` and are associated with the `CloudConnectionService` with the given pid. This allows the Web UI to display these configurations in a dedicated section.
-
-`getManagedCloudConnectionPids()` returns the list of `CloudConnectionService` pids instantiated by the given factory.
-
-In order to implement a cloud stack using the new APIs, the following components should be implemented:
-
-- **CloudConnectionService**: mandatory
-- **CloudConnectionServiceFactory**: mandatory
-- **Publisher**: optional, needs to be implemented to allow publishing, it is also possible to provide more than one publisher implementation inside a single cloud stack
-- **Subscriber**: optional, needs to be implemented to allow subscribing, it is also possible to provide more than one subscriber implementation inside a single cloud stack
-- **CloudletService**: optional, needs to be implemented to allow using the Cloudlets from the specific cloud platform.
