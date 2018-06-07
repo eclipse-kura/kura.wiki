@@ -11,7 +11,7 @@ This structure might be too restrictive for some platforms like AWS, where there
 
 Publishing and subscribing on these platforms using a CloudClient might still be possible, but the end user API will feel not so natural.
 
-The current CloudClient API is also tied to the MQTT protocol, as can be noticed for example by looking at the methods parameters of the interface:
+The current CloudClient API is also tied to the MQTT protocol, as can be noticed for example by looking at the method parameters of the interface:
 
 ```java
 public int publish(
@@ -59,13 +59,13 @@ For example a Publisher implementation specific for Kapua can have the following
  - **priority**
 
 The **cloud.service.pid** parameter identifies the cloud stack that will be used by the publisher.
-Most of the other parameters are related either to the specific cloud platform, like **app.id**, **app.topic** and **message.type**, or to the MQTT protocol, like **qos** and **priority**.
+Most of the other parameters are either related to the specific cloud platform, like **app.id**, **app.topic** and **message.type**, or to the MQTT protocol, like **qos** and **priority**.
 
-By externalizing these details from the application to a configuration it is possible to make the application unaware of them and thus more portable across cloud platforms and transport protocols.
+By externalising these details from the application to a configuration it is possible to make the application unaware of them and therefore more portable across cloud platforms and transport protocols.
 
 If an application publishes all of its data through a publisher, making it work on another cloud platform is just a matter of binding it to a different publisher via a configuration update, no code changes will be required.
 
-The flow for publishing messages using a CloudClient is roughly the following:
+The current flow for publishing messages using a CloudClient is roughly the following:
 
 1. The user creates and/or configures a cloud stack instance including a CloudService.
 2. The user binds the application to the CloudService instance.
@@ -125,7 +125,7 @@ The `onMessageArrived()` callback also provides a `properties` map, which can be
 Another field in which current Kura cloud related APIs can be generalized is related to the Cloudlets.
 The APIs and existing implementations can be generalized to allow calling cloudlets from platforms where some flexible enough device control or request response mechanism is in place.
 
-Cloudlet implementations currently are all derived from the same base class, `Cloudlet`, which takes care to handle the invocation of the `doGet()`, `doPut()`, `doPost()` ... methods, and correlating request and response messages. Messages are sent and received through a CloudClient.
+Cloudlet implementations are currently all derived from the same base class, `Cloudlet`, which takes care to handle the invocation of the `doGet()`, `doPut()`, `doPost()` ... methods, and correlating request and response messages. Messages are sent and received through a CloudClient.
 
 Message encoding, decoding and request and response correlation is specific to the cloud platform. A way for improving portability is to delegate these aspects to some component of the cloud stack, and requiring cloudlet implementations to just implement a callback interface.
 
@@ -175,7 +175,7 @@ public interface CloudletService {
 }
 ```
 
-A Cloudlet implementor should now implement `CloudletInterface`, and no longer extend the `Cloudlet`.
+A Cloudlet implementor should now implement `CloudletInterface`, and no longer extend the `Cloudlet` base class.
 
 The functionality provided by the base class is now provided by a `CloudletService` implementation, provided by some component of a cloud stack. This component will take care of request decoding, response encoding and message correlation in an appropriate way for the cloud platform. This component will invoke the `CloudletInterface` methods.
 
@@ -206,7 +206,7 @@ The actual encoding of these parameters inside the messages depends on the parti
 
 The fact that set of Cloudlet parameters is roughly the same involved in current Cloudlet calls allows existing Cloudlet based applications to continue to work without changes to the protocol.
 
- Some changes to the Cloudlet implementation will be necessary to align to the new API, but it should not be necessary to change external applications that interface to the Cloudlet.
+Some changes to the Cloudlet implementation will be necessary to align to the new API, but it should not be necessary to change external applications that interface to the Cloudlet.
 
 ### Web UI mockups
 
