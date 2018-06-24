@@ -9,6 +9,8 @@ where `<app-topic>` can be programmatically chosen by the user.
 
 This structure might be too restrictive for some platforms like AWS, where there is no constraint for publishing topics or might leave too much user freedom on some other platforms, like Azure or Cumulocity, where publishing can be performed only on a small set of well defined topics.
 
+***[CDA] Forgot to mention the new Eclipse IoT namespace ,-)***
+
 Publishing and subscribing on these platforms using a CloudClient might still be possible, but the end user API will feel not so natural.
 
 The current CloudClient API is also tied to the MQTT protocol as can be noticed, for example, by looking at the method parameters of the interface:
@@ -59,7 +61,12 @@ For example, a Publisher implementation specific for Kapua can have the followin
  - **priority**
 
 The **cloud.service.pid** parameter identifies the cloud stack that will be used by the publisher.
-Most of the other parameters are either related to the specific cloud platform, like **app.id**, **app.topic** and **message.type**, or to the MQTT protocol, like **qos** and **priority**.
+Most of the other parameters are either related to the specific cloud platform, like **app.id**, **app.topic** and **message.type**, or to the MQTT protocol, like **qos** and **retain**.
+
+**CDA: I no longer like the name "Publisher"** as it sounds more of an application than of a service.
+I like the term "Destination". An application (a "publisher") will use a "destination" to publish a KuraPayload.
+Note how close the idea is to the [MqttTopic](https://www.eclipse.org/paho/files/javadoc/org/eclipse/paho/client/mqttv3/MqttTopic.html) of the Paho Java client. For MQTT, a "destination" represents the topic, QoS a retain the payload will be published on and can also enforce contraints between them.
+For example, in the Eclipse IoT namespace, an `event` must be published with QoS set to 1 and retain set to false.
 
 By externalising these details from the application to a configuration, it is possible to make the application unaware of them and therefore more portable across cloud platforms and transport protocols.
 
@@ -118,7 +125,15 @@ An application can attach a listener to a subscriber, allowing it to receive mes
 
 In this case, the message source cannot be specified by the application but is defined by the subscriber instance, for example by retrieving it from its configuration. This is the dual of the way publisher determines message destination.
 
+***[CDA] For the same above reasons, I prefer the term "subscripion"*** and an application will listen to a subscription.
+Is the subscription lazy (the first registered listener "activates" the subscription) and the last unregistered listener "deactivates" it? 
+
 The `onMessageArrived()` callback also provides a `properties` map, which can be filled by the subscriber with some protocol or platform specific information describing the received message (for example the actual MQTT topic on which the message has been received).
+
+***[CDA] I believe that for MQTT, the properties are well known*** and we must document them somewhere.
+However, exposing the properties, for example the topic, to applications, does couple them to a specific cloud dialect.
+For MQTT, the only reason why an appliction needs to know the topic of the received message is because of the wildcards in the subscription. For example, a subscription could be in the form `<topic-prefix>/#`. Besides putting the received topic in the properties, the subscription could also put the part(s) of the topic matching the wildcard(s). An application parsing only the matching parts of the topic will be less coupled to a cloud dialect, as in many cases, a cloud platform
+only enforces a topic prefix
 
 ### Cloudlets
 
@@ -126,6 +141,9 @@ Another field in which the current Kura cloud related APIs can be generalised is
 The APIs and existing implementations can be generalised to allow calling cloudlets from platforms where some flexible enough device control or request response mechanism is in place.
 
 Cloudlet implementations are currently all derived from the same base class, `Cloudlet`, which takes care to handle the invocation of the `doGet()`, `doPut()`, `doPost()` ... methods, and correlating request and response messages. Messages are sent and received through a CloudClient.
+
+***[CDA] More explicitly, Cloudlet only works with control topics*** whose structure is
+$EDC/<account-name>/<device-id>/<app-id>/<method>/<resource-path> and also expects the identifier of the sender and the correlation identifier in the KuraPayload.
 
 Message encoding, decoding and request and response correlation is specific to the cloud platform. A way for improving portability is to delegate these aspects to some component of the cloud stack, and requiring cloudlet implementations to just implement a callback interface.
 
