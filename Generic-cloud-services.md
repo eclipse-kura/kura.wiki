@@ -125,7 +125,7 @@ An application can attach a listener to a subscriber, allowing it to receive mes
 
 In this case, the message source cannot be specified by the application but is defined by the subscriber instance, for example by retrieving it from its configuration. This is the dual of the way publisher determines message destination.
 
-***[CDA] For the same above reasons, I prefer the term "subscripion"*** and an application will listen to a subscription.
+***[CDA] For the same above reasons, I prefer the term "subscription"*** and an application will listen to a subscription.
 Is the subscription lazy (the first registered listener "activates" the subscription) and the last unregistered listener "deactivates" it? 
 
 The `onMessageArrived()` callback also provides a `properties` map, which can be filled by the subscriber with some protocol or platform specific information describing the received message (for example the actual MQTT topic on which the message has been received).
@@ -143,7 +143,7 @@ The APIs and existing implementations can be generalised to allow calling cloudl
 Cloudlet implementations are currently all derived from the same base class, `Cloudlet`, which takes care to handle the invocation of the `doGet()`, `doPut()`, `doPost()` ... methods, and correlating request and response messages. Messages are sent and received through a CloudClient.
 
 ***[CDA] More explicitly, Cloudlet only works with control topics*** whose structure is
-$EDC/<account-name>/<device-id>/<app-id>/<method>/<resource-path> and also expects the identifier of the sender and the correlation identifier in the KuraPayload.
+`$EDC/<account-name>/<device-id>/<app-id>/<method>/<resource-path>` and also expects the identifier of the sender and the correlation identifier in the KuraPayload.
 
 Message encoding, decoding and request and response correlation is specific to the cloud platform. A way for improving portability is to delegate these aspects to some component of the cloud stack, and requiring cloudlet implementations to just implement a callback interface.
 
