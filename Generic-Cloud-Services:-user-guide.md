@@ -2,9 +2,9 @@ This guide will illustrate the steps required for configuring an application tha
 
 The involved steps are the following
 
-1. [Instantiation and configuration of the Cloud Connection](creating-a-new-cloud-connection).
-2. [Instantiation and configuration of a Publisher](creating-and-configuring-a-new-publisher).
-3. [Binding an application to the Publisher](binding-an-application-to-a-publisher).
+1. [Instantiation and configuration of the Cloud Connection](#creating-a-new-cloud-connection).
+2. [Instantiation and configuration of a Publisher](#creating-and-configuring-a-new-publisher).
+3. [Binding an application to the Publisher](#binding-an-application-to-a-publisher).
 
 ## Creating a new Cloud Connection
 
