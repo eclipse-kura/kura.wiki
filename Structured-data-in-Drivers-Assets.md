@@ -190,3 +190,138 @@ This could provide a clean and uniform way for managing structured data, but wou
   - if data is flattened, issue with index size on Kapua
   - no backwards compatibility, need to adapt existing components
   - difficult to support WireSubscriber
+
+### Possible extension of alternative 3
+
+a flattened repr of structured data might feel more natural for wires:
+  - publisher friendly
+  - db store friendly
+  - wire components do not need to support JSON
+  - flattened representation of data can be a natural extension given the current model
+  - backwards compatible in most cases
+
+open points for solution 3:
+  - need to integrate with ASSET-V1
+  - some drivers in this release might produce JSON, switching to flattened only repr will introduce breaking change and require heavy refactor
+  - manipulating flattened representation is not straightforward and inefficient
+  - adding support to existing web ui requires heavy changes
+  - need to define a way for interaction between Driver and its clients (e.g. Asset).
+
+Derived from alternative 3, focused on the flat representation.
+Keeps JSON around to solve some backwards compatibility issues, even if this implies there will be two formats for representing structured data.
+If JSON support is removed, can be seen as a possible implementation of 3 (in this case, what is the result of `getValue() -> TypedValue`)?.
+Provides some APIs for manipulating flattened representation.
+
+```
+StructuredChannelRecord extends ChannelRecord {
+
+  @Override
+  getValueType() -> STRING allows backwards compatibility
+
+  @Override
+  getValue() -> StringValue ( (Typed?)Json ) <- backwards compatibility to (current) web ui, ASSET-V1
+
+  @Override
+  setValue(StringValue ((Typed?)Json) jsonValue); <- backwards compatibility from (current) web ui, ASSET-V1, WireAsset for writes if received TypedValue is of String type (parse),
+
+  getFlattenedValue() -> Map<String, TypedValue> <- used by WireAsset for emission
+
+  setValue(Map<String, TypedValue>); <- used by WireAsset for writes (if it detects flattened structured data)
+
+}
+```
+
+Builder API, for constructing flattened repr
+
+```
+StructuredValueBuilder {
+  build() -> Map<String, TypedValue>
+}
+
+ObjectValueBuilder : RecordValueBuilder {
+  ObjectValueBuilder(String channelName) // for the root builder only
+
+  putObject(String key) -> ObjectValueBuilder
+  putArray(String key) -> ArrayValueBuilder
+  putSingleton(String key, TypedValue value)
+}
+
+ArrayValueBuilder : RecordValueBuilder {
+  ArrayValueBuilder(String channelName) // for the root builder only
+
+  putObject() -> ObjectValueBuilder
+  putArray() -> ArrayValueBuilder
+  putSingleton(TypedValue value)
+}
+```
+
+StructuredValue API, for consuming flattened repr
+can be implemented by traversing the underlying map in place or by parsing the map to a tree-like structure
+
+```
+StructuredValue {
+  StructuredValue(String channelName, Map<String, TypedValue> values)
+
+  asObject() -> Optional<ObjectValue>
+  asArray() -> Optional<ArrayValue>
+  asSingleton() -> Optional<TypedValue>
+}
+
+ObjectValue {
+  keySet() -> Set<String>
+  get(String) -> Optional<StructuredValue>
+}
+
+ArrayValue {
+  length() -> int
+  get(int) -> Optional<StructuredValue>
+}
+```
+
+"open" points from last solution:
+
+- need to integrate with ASSET-V1
+  - StructuredChannelRecord uses String as value.type and its value is a Json repr (no changes needed)
+  - ASSET-V1 will report structured channels as STRING channels
+  - Asset is able to automatically produce StructuredRecord from JSON -> writes supported without changes
+
+- some drivers in this release might produce JSON, switching to flattened only repr will introduce breaking change and require heavy refactor
+  - the driver produces json directly without passing for intermediate reprs -> use StructuredChannelRecord.fromJson
+  - the driver produces json passing through intermediate structures -> switching to StructuredValueBuilder should be straightforward
+
+- manipulating flattened representation is not straightforward and not efficient
+  - using StructuredValueBuilder provides a more easy to use API for constructing flattened repr
+  - if the data format is known in advance, the driver can use the flat map directly, otherwise it can traverse the map using the StructuredValue helper
+
+- adding support to existing web ui requires heavy changes
+  - current web ui will continue to work in the same way as the ASSET-V1 cloudlet until we take the time to update it
+
+- needs clean way for interaction between driver and asset
+  - introduces an explicit API
+
+- publishing flattened data will increase size of indexes on EC?
+  - no way for addressing this on the device side
+
+flattened repr:
+
+```
+#"my-channel"[0]."deviceObjectIdentifier" = "device 4194303"
+#"my-channel"[0]."deviceAddress"."networkNumber" = 1
+#"my-channel"[0]."deviceAddress"."macAddress"[0] = "c0"
+#"my-channel"[0]."deviceAddress"."macAddress"[1] = "a8"
+#"my-channel"[0]."deviceAddress"."macAddress"[2] = "2"
+#"my-channel"[0]."deviceAddress"."macAddress"[3] = "1"
+#"my-channel"[0]."deviceAddress"."macAddress"[4] = "ba"
+#"my-channel"[0]."deviceAddress"."macAddress"[5] = "c0"
+#"my-channel"[1]."deviceObjectIdentifier" = "device 1"
+#"my-channel"[1]."deviceAddress"."networkNumber" = 20
+#"my-channel"[1]."deviceAddress"."macAddress"[0] = "1"
+#"my-channel"[1]."deviceAddress"."macAddress"[1] = "0"
+#"my-channel"[1]."deviceAddress"."macAddress"[2] = "0"
+#"my-channel"[1]."deviceAddress"."macAddress"[3] = "0"
+#"my-channel"[1]."deviceAddress"."macAddress"[4] = "0"
+#"my-channel"[1]."deviceAddress"."macAddress"[5] = "0"
+```
+
+- the `#` prefix avoids conflicts between different channels in emitted wire records, since `#` is prohibited inside channel names
+- representing every field between double quotes allows arbitrary characters in object keys (require \" escaping)
