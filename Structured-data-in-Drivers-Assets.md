@@ -191,6 +191,19 @@ This could provide a clean and uniform way for managing structured data, but wou
   - no backwards compatibility, need to adapt existing components
   - difficult to support WireSubscriber
 
+#### 6. use JSON at Driver/Asset level and introduce flattening/unflattening wire component
+
+Another possibility can be using JSON at the Driver/Asset level for representing structured data (like in solution 1 and 2) and introduce some wire components that explicitly perform JSON flattening and unflattening.
+
+* **pros**:
+  - no need to change existing components or APIs (unless we decide to introduce content type tagging as per alternative 2)
+  - keeps compatibility with existing drivers that use JSON format
+  - keeps compatibility with ASSET-V1 and existing web ui (can be extended later on with better representation for JSON data)
+
+* **cons**:
+  - introduces two representations for structured data
+  - introduces some more work for the wire graph designer
+
 ### Possible extension of alternative 3
 
 a flattened repr of structured data might feel more natural for wires:
