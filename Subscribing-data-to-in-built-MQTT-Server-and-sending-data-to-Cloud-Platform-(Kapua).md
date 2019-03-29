@@ -18,11 +18,11 @@ Both two factories  can be used to connect to Mqtt brokers. The difference betwe
 
 To connect to the internal broker,  we have to instantiate a new cloud connection. For example 
 - A new instance of "org.eclipse.kura.cloud.CloudService" (Cloud Connections -> New Connection --> Cloud Connection Factory PID)
-- Point it to mqtt://127.0.0.1:1883. 
+- Point it to mqtt://127.0.0.1:1883 (Cloud Connections --> Your.CC.Service.PID --> MqttDataTransport)
 
 **2**. **Subscribe to the specific topics**
 
-- To get messages from that connection, you'll have to instantiate a new subscriber. 
+- To get messages from that connection, you'll have to instantiate a new subscriber 
 - Then you can use, for example, wire components to process the message and publish it to another cloud service.
 
 **Something missing here**; How to see the messages in Java Program? or Wires? or Database?
