@@ -5,7 +5,8 @@ Documentation (to create a program) which could help in the below :
 1. Connect/ subscribe to the in-built MQTT Server (or any MQTT Server) from Kura.
 2. Subscribe to the specific topics.
 3. Convert the messages to Kura-payload
-4. Send the kura-payload to Kapua (Probably, Example Publisher can be referred here)
+4. Send the kura-payload to Kapua (Probably, Example Publisher can be referred here).
+5. Create a application to receive on any topic and standardize it to Kapua format?
 
 **1**. **Connect/ subscribe to the in-built MQTT Server**:
 
@@ -34,6 +35,8 @@ Data which is sent to the MQTT Server has to be of a certain format. Default clo
 
 [Format Accepted by Kura](https://github.com/eclipse/kapua/wiki/K-Payload-JSON-Format) 
 
+[Question] Does the format sent from the Sensor (constrained device) always have to be in the above format? If so, all constrained device have to follow a standard which is not the case. If no, How we can have accept the message other than the above format? Because as of now, if the format specification is not met, application throws Parse Exception?
+
 **2b** MQTT Topic Format?
 
 [MQTT-Namespace](https://eclipse.github.io/kura/ref/mqtt-namespace.html)
@@ -50,3 +53,24 @@ where
 account_name and client_id (Set in org.eclipse.kura.cloud.CloudService -> MQTTDataTransport -> Topic Context Account Name and Client-Id).
 
 app_id and resource_id (Set in org.eclipse.kura.cloud.publisher.CloudPublisher or org.eclipse.kura.cloud.subscriber.CloudSubscriber -> Application Id/ Application Topic)
+
+[Question] Does the topic format always have to be like "account_name/client_id/app_id/resource_id"? How can we receive MQTT data from different topics? Considering constrained devices don't have the buffer to set a large topic? and just send like /data/random.identifer(ABCD)/metrics?
+
+**5.** Java Application?
+
+- In Kura 4.0, we have to use the API : org.eclipse.kura.cloudconnection
+
+- org.eclipse.kura.cloudconnection
+- org.eclipse.kura.cloudconnection.listener
+ - CloudConnectionListener
+ - CloudDeliveryListener
+- org.eclipse.kura.cloudconnection.message
+ - KuraMessage
+- org.eclipse.kura.cloudconnection.publisher
+ - CloudNotificationPublisher
+ - CloudPublisher
+- org.eclipse.kura.cloudconnection.subscriber
+ - CloudSubscriber
+- org.eclipse.kura.cloudconnection.subscriber.listener
+ - CloudSubscriberListener
+
