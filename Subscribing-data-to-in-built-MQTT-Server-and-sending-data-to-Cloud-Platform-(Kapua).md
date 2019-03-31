@@ -25,6 +25,7 @@ To connect to the internal broker,  we have to instantiate a new cloud connectio
 - To get messages from that connection, you'll have to instantiate a new subscriber 
 - Then you can use, for example, wire components to process the message and publish it to another cloud service.
 
+
 **Something missing here**; How to see the messages in Java Program? or Wires? or Database?
 
 **2a** Data Format:
@@ -32,3 +33,20 @@ To connect to the internal broker,  we have to instantiate a new cloud connectio
 Data which is sent to the MQTT Server has to be of a certain format. Default cloud connection supports both KuraProtobuf and simple JSON. The choice between the two is done in CloudService configuration.
 
 [Format Accepted by Kura](https://github.com/eclipse/kapua/wiki/K-Payload-JSON-Format) 
+
+**2b** MQTT Topic Format?
+
+[MQTT-Namespace](https://eclipse.github.io/kura/ref/mqtt-namespace.html)
+
+The format for the topics is account_name/client_id/app_id/resource_id ?
+
+where
+
+- account_name	Identifies a group of devices and users. (Possibly Kapua userid?)
+- client_id	Identifies a single gateway device within an account (Possibly your Kura Gateway Name)
+- app_id	Identifies an application running on the gateway device.
+- resource_id	Identifies a resource(s) that is owned and managed by a particular application.
+
+account_name and client_id (Set in org.eclipse.kura.cloud.CloudService -> MQTTDataTransport -> Topic Context Account Name and Client-Id).
+
+app_id and resource_id (Set in org.eclipse.kura.cloud.publisher.CloudPublisher or org.eclipse.kura.cloud.subscriber.CloudSubscriber -> Application Id/ Application Topic)
