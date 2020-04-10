@@ -2,11 +2,11 @@ This is still in **development phase!!**
 
 Documentation (to create a program) which could help in the below :
 
-1. Connect/ subscribe to the in-built MQTT Server (or any MQTT Server) from Kura.
-2. Subscribe to the specific topics.
+1. Connect/subscribe to the built-in MQTT Server (or any MQTT Server) from Kura
+2. Subscribe to specific topics
 3. Convert the messages to Kura-payload
-4. Send the kura-payload to Kapua (Probably, Example Publisher can be referred here).
-5. Create a application to receive on any topic and standardize it to Kapua format?
+4. Send the kura-payload to Kapua (Probably, Example Publisher can be referred here)
+5. Create an application to receive on any topic and standardize it to Kapua format?
 
 **1**. **Connect/ subscribe to the in-built MQTT Server**:
 
