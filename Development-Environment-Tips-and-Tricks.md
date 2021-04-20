@@ -37,6 +37,11 @@ The instructions for setup are well-described here: http://eclipse.github.io/kur
 
 How to use it? Open Frameworks view, open context menu and select Connect Framework, fill in the details and that's it. Now you can deploy your own bundles and deployment packages using the View's toolbar.
 
+### Eclipse PDE (Plug-in Development Environment)
+The Plug-in Development Environment (PDE) provides tools to create, develop, test, debug, build and deploy Eclipse plug-ins, fragments, features, update sites and RCP products. PDE also provides comprehensive OSGi tooling, which makes it an ideal environment for component programming, not just Eclipse plug-in development.
+
+To install, simply search for it in the "Eclipse Marketplace" under the "Help" menu in the IDE.
+
 ## Code analysis
 ### SonarLint
 Kura's Maven build uses SonarLint to perform static code analysis. It is also available as an Eclipse IDE plugin. Once installed it will perform analysis on all non-test classes in the workspace and show the results in overview and/or SonarLint Issues view. To analyse test classes, the plugin configuration must be updated not to exclude *Test.* files.
