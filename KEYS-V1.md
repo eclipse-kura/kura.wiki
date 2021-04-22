@@ -70,7 +70,7 @@
             - 204
     - POST KEYS-V1/keystores/entries/csr   (/keystores/entries/csr)
         - Request (csr): (JSON Object)
-            - keystoreServicePid, alias, type?, signatureAlgorithm, attributes
+            - keystoreServicePid, alias, signatureAlgorithm, attributes
         - Response: 
             - csr
     - DEL KEYS-V1/keystores/entries   (/keystores/entries)
