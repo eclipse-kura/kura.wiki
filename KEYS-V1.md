@@ -48,7 +48,7 @@
         - Response (privateKey): 
             - keystoreServicePid, alias, type, algorithm
             - <full cert chain> 
-   - GET KEYS-V1/keystores/entry   (/keystores/entry?keystoreServicePid={keystoreServicePid}&alias={alias}) 
+    - GET KEYS-V1/keystores/entries/entry   (/keystores/entries/entry?keystoreServicePid={keystoreServicePid}&alias={alias}) 
         - Request (JSON Object)
           - keystoreServicePid
           - alias
