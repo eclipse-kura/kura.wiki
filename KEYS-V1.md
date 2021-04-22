@@ -40,9 +40,8 @@
         - Response (privateKey): 
             - keystoreServicePid, alias, type, algorithm
             - <full cert chain>
-    - GET KEYS-V1/keystores/entries   (/keystores/entries?keystoreServicePid={keystoreServicePid}&alias={alias}) 
+    - GET KEYS-V1/keystores/entries   (/keystores/entries?alias={alias})
         - Request (JSON Object)
-          - keystoreServicePid
           - alias
         - Response (certificate):
             - keystoreServicePid, alias, type, subject, SAN, issuer, start date, expiration date
@@ -50,8 +49,9 @@
         - Response (privateKey): 
             - keystoreServicePid, alias, type, algorithm
             - <full cert chain> 
-    - GET KEYS-V1/keystores/entries   (/keystores/entries?alias={alias})
+   - GET KEYS-V1/keystores/entry   (/keystores/entry?keystoreServicePid={keystoreServicePid}&alias={alias}) 
         - Request (JSON Object)
+          - keystoreServicePid
           - alias
         - Response (certificate):
             - keystoreServicePid, alias, type, subject, SAN, issuer, start date, expiration date
