@@ -33,6 +33,7 @@
     - GET KEYS-V1/keystores/entries   (/keystores/entries?keystoreServicePid={keystoreServicePid}) 
         - Request (JSON Object)
           - keystoreServicePid
+  
         - Response (certificate):
             - keystoreServicePid, alias, type, subject, SAN, issuer, start date, expiration date
             - <full cert> 
