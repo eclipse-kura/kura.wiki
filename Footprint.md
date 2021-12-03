@@ -1,6 +1,6 @@
 Footprint of Eclipse Kura on a Raspberry Pi 4 with Raspbian GNU/Linux 11 (bullseye).
 
-Startup time:
+Startup time (measured with `time` command):
 - real 0m23.425s
 - user 0m23.342s
 - sys 0m7.556s
