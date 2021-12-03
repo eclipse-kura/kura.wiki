@@ -24,6 +24,7 @@ Some useful links for using the **Cloud Services**.
 Data from field protocols and **Kura Wires**.
 * Get started with Kura Wires. [[Kura Wires: introduction and references]].
 * [[Structured data in Drivers Assets]].
+* A good Wire Component example is the [[Kura Wires Script Filter]].
 
 ***
 
