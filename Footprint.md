@@ -5,11 +5,11 @@ Startup time:
 - user 0m23.342s
 - sys 0m7.556s
 
-**real** time is what is sometimes referred to as wallclock time. This is the time you could have measured with your personal stop-watch.
+**real** = time is what is sometimes referred to as wallclock time. This is the time you could have measured with your personal stop-watch.
 
-**user** time is what the process spent in user mode (e.g. computing in memory).
+**user** = time the process spent in user mode (e.g. computing in memory).
 
-**sys** time the process spent using system calls (e.g. the CPU time of accessing the file-system, the network, etc.), but excluding the time the OS was waiting for the disk or the network to send the data, or the screen to display it. Also excluding the time it was waiting for the Operating Sytem to allocate CPU time to it.
+**sys** = time the process spent using system calls (e.g. the CPU time of accessing the file-system, the network, etc.), but excluding the time the OS was waiting for the disk or the network to send the data, or the screen to display it. Also excluding the time it was waiting for the Operating Sytem to allocate CPU time to it.
 
 
 |                             | Eclipse Kura                 | Node-RED               |
