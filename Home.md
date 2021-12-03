@@ -38,3 +38,9 @@ Eclipse Kura **security**:
 ***
 
 Curious about how the **release process** works in Eclipse Kura? Look at [[Kura Release Engineering]].
+
+***
+
+Other resources that might be useful:
+* [[Karaf notes]]
+* [[Use of jdeb in Kura]]
