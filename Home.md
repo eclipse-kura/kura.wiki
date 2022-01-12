@@ -31,7 +31,7 @@ Data from field protocols and **Kura Wires**.
 Eclipse Kura **security**:
 * APIs for managing keys and certificates [[KEYS V1]].
 * How the SSLManager works. [[SSL Refactor concepts]].
-
+* How generate an encrypted password. [[Kura passwords encryption]].
 ***
 
 **H2 Database** is the main technology used for storing data in Eclipse Kura. The main features can be found in [[H2 Database Features and Usage]]. Other cool stuff can be found in [[H2 database: Connecting external applications]].
