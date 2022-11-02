@@ -3,6 +3,7 @@
 Want to **develop** awesome IoT applications using Eclipse Kura? Take a look at the following links.
 * New to the project? Then first you will need a glimpse of how Kura works. This is the most boring step, but our [Official Kura Documentation](http://eclipse.github.io/kura/) will give you a light to follow in the dark.
 * How do you set up your Eclipse IDE? [[Eclipse Kura Developer Experience]].
+* Learn OSGi and the build system at [[Getting started with OSGi]].
 * Does the build fail, want to properly set up tests, or just look for some useful hints? Check out our [[Development Environment Tips and Tricks]].
 * Ok, you understood how Eclipse Kura works and what you can do with Eclipse Kura's API. Now, how do you create your own bundle? [[Adding a new bundle to Kura]].
 * How do can you assure new APIs won't break your new bundle? Take a look at how Kura's versioning works. [[Kura Semantic Versioning]].
