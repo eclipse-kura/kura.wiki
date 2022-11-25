@@ -12,6 +12,9 @@ Want to **develop** awesome IoT applications using Eclipse Kura? Take a look at 
 
 Want to **contribute**? Look at the [[New Kura Git Workflow]]. The [CONTRIBUTING.md](https://github.com/eclipse/kura/blob/develop/CONTRIBUTING.md) page explains in detail the how-to. Don't forget to update the documentation! [[Kura Github Documentation]].
 
+Other useful resources:
+* [[Migration from Mockito 1 to Mockito 4]]
+
 ***
 
 Some useful links for using the **Cloud Services**.
