@@ -62,7 +62,7 @@ There are many reasons why a build should fail. A few possibilities (assuming co
 
 If project's Plug-in Dependencies library is empty or doesn't contain the necessary dependencies, one of the first checks to do is to verify that the target platform contains all the needed dependencies. It is usually necessary to set target platform at Eclipse IDE start. Go to target-definition project, open the kura*.target file and click on the Set as Target Platform link.
 
-[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/target_definition.png|alt=Set as Active Target Platform]]
+[[https://github.com/eclipse/kura/blob/gh-pages-legacy/assets/images/dev_env/target_definition.png|alt=Set as Active Target Platform]]
 
 Having done that and build still fails, verify that META-INF/MANIFEST.MF's Import-Package directive contains all necessary packages.
 
