@@ -11,6 +11,40 @@ We're using several tools for building Kura User Documentation:
 
 Refer to the [docs-develop branch README file](https://github.com/eclipse/kura/blob/docs-develop/README.md) for additional informations.
 
+## Github Docs Automations
+
+This repository leverages the automation provided by [Github actions](https://github.com/features/actions) for automatically building and deploying the documentation to [Github pages](https://pages.github.com/).
+
+The actions can be found in the `.github/workflows` folder of this repository:
+
+- `backport.yml`: Backport automation action.
+- `build-deploy-docs.yml`: Documentation build and deploy automation action.
+- `pr-lint.yml`: GitHub Action that ensures PR titles match the Conventional Commits specification.
+
+Some more details about the automations can be found in the following paragraphs.
+
+### Building and deploying
+
+The Github "Build and deploy" is responsible for building the documentation sources and deploying them on the `gh-pages` branch.
+
+The action expects the documentation **for the latest version of the software** to be on its own branch named `docs-develop`. Older, already released versions, should stay on `docs-release-[major].[minor]` named branches (which should be child branches of `docs-develop`). For example we expect to see the following branches on a repository:
+
+```
+$ git branch --list "docs*"
+docs-develop
+docs-release-5.1
+docs-release-5.1
+```
+
+The Github action will use the branch name for determining and deploying the documentation to its respective version.
+
+Whenever a change on `docs-develop` and `docs-release-*` branches is detected the Github action will kick-off, installing the dependencies listed in the `requirements.txt` file, building the documentation and deploying it to `gh-pages` leveraging [`mike`](https://github.com/jimporter/mike).
+
+After that the `pages-build-deployment` action will take care of serving the page on Github pages.
+
+!!! warning
+    The automation expects the `requirements.txt` file to contain the `mkdocs`, `mike` and `mkdocs-material` package version to be installed and any additional plugin for mkdocs used by the documentation.
+
 # Legacy documentation
 
 The old documentation is stored in the [gh-pages-legacy](https://github.com/eclipse/kura/tree/gh-pages-legacy) branch. Here follows the structure and conventions for the legacy documentation. 
