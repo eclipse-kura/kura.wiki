@@ -21,7 +21,7 @@ Startup time (measured with `time` command):
 | Startup time (on Rasp. Pi 3)| ~8 sec                       | ~5 sec                 |
 | Memory footprint (RAM)      | < 20 MB                      | 50 MB***               |
 
- - * - https://packages.debian.org/jessie/nodejs
- - ** - du -hc /usr/lib/node_modules - Includes web server, web socket, mqtt, serial, twitter, email, rss, gpio drivers.
- - *** - free -h to report free memory, though garbage collection on node.js is completely different algorithm and
+ - \* - https://packages.debian.org/jessie/nodejs
+ - \*\* - du -hc /usr/lib/node_modules - Includes web server, web socket, mqtt, serial, twitter, email, rss, gpio drivers.
+ - \*\*\* - free -h to report free memory, though garbage collection on node.js is completely different algorithm and
 uses whatever free memory it can unless constrained by using --max-old-space-size
