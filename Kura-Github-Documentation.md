@@ -13,7 +13,7 @@ Refer to the [docs-develop branch README file](https://github.com/eclipse/kura/b
 
 # Legacy documentation
 
-The old documentation is stored in the [gh-pages-legacy](https://github.com/eclipse/kura/tree/gh-pages-legacy) branch. Here's 
+The old documentation is stored in the [gh-pages-legacy](https://github.com/eclipse/kura/tree/gh-pages-legacy) branch. Here follows the structure and conventions for the legacy documentation. 
 
 ## Github Pages
 Github allows you to create a website for your project using a special domain ([account_name].github.io/[project]). The website can be any static HTML/Javascript page. However, Github also supports Jekyll, which is the engine behind their Wiki pages. Jekyll has been primarily used by bloggers, but can also be leveraged for versioning any documentation.
