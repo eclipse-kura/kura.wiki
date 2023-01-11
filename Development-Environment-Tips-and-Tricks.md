@@ -15,11 +15,11 @@ To get rid of the duplicates, set the Common->Save as value to Local file instea
 
 So, replace
 
-[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/shared_config.png|alt=Shared configuration]]
+[[https://github.com/eclipse/kura/blob/gh-pages-legacy/assets/images/dev_env/shared_config.png|alt=Shared configuration]]
 
 with
 
-[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/local_config.png|alt=Local configuration]]
+[[https://github.com/eclipse/kura/blob/gh-pages-legacy/assets/images/dev_env/local_config.png|alt=Local configuration]]
 
 # Installing additional IDE plugins
 Several plugins don't come pre-installed in the standard Eclipse J2EE distribution and are helpful during various stages in the project lifecycle. They are enumerated below along with their project purpose and installation procedure.
@@ -74,10 +74,10 @@ A partially-working solution for this side effect is to add src/test/* to source
 
 * Make sure that src/test/java is added as a source folder
 * Make src/test/java's output directory target/test-classes instead of the default target/classes
-[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/build_path_main.png|alt=Only src/main/java]]
-[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/build_path_test.png|alt=With src/test]]
+[[https://github.com/eclipse/kura/blob/gh-pages-legacy/assets/images/dev_env/build_path_main.png|alt=Only src/main/java]]
+[[https://github.com/eclipse/kura/blob/gh-pages-legacy/assets/images/dev_env/build_path_test.png|alt=With src/test]]
 * Run the test class (or package with multiple test classes) as a JUnit test
-[[https://github.com/eclipse/kura/blob/gh-pages/assets/images/dev_env/runas_junit.png|alt=Run as JUnit test]]
+[[https://github.com/eclipse/kura/blob/gh-pages-legacy/assets/images/dev_env/runas_junit.png|alt=Run as JUnit test]]
 
 ## With Maven/Tycho
 
