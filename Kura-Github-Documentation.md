@@ -1,3 +1,18 @@
+# Kura documentation
+
+Our current documentation sources are stored in the [docs-develop](https://github.com/eclipse/kura/tree/docs-develop) branch and published through the [gh-pages](https://github.com/eclipse/kura/tree/gh-pages) branch.
+
+We're using several tools for building Kura User Documentation:
+- [mkdocs](https://www.mkdocs.org/): the main tool to generate the static website
+- [mkdocs-material](https://github.com/squidfunk/mkdocs-material): the used material-style theme
+- [mike](https://github.com/jimporter/mike): the versioning tool, based on mkdocs
+
+Refer to the [docs-develop branch README file](https://github.com/eclipse/kura/blob/docs-develop/README.md) for additional informations.
+
+# Legacy documentation
+
+The old documentation is stored in the [gh-pages-legacy](https://github.com/eclipse/kura/tree/gh-pages-legacy) branch. Here's 
+
 ## Github Pages
 Github allows you to create a website for your project using a special domain ([account_name].github.io/[project]). The website can be any static HTML/Javascript page. However, Github also supports Jekyll, which is the engine behind their Wiki pages. Jekyll has been primarily used by bloggers, but can also be leveraged for versioning any documentation.
 
