@@ -42,8 +42,7 @@ Whenever a change on `docs-develop` and `docs-release-*` branches is detected th
 
 After that the `pages-build-deployment` action will take care of serving the page on Github pages.
 
-!!! warning
-    The automation expects the `requirements.txt` file to contain the `mkdocs`, `mike` and `mkdocs-material` package version to be installed and any additional plugin for mkdocs used by the documentation.
+> **Note**: The automation expects the `requirements.txt` file to contain the `mkdocs`, `mike` and `mkdocs-material` package version to be installed and any additional plugin for mkdocs used by the documentation.
 
 # Legacy documentation
 
