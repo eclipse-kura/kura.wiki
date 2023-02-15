@@ -59,7 +59,7 @@ The **disadvantages** of this approach are:
 - *Difficult to implement extensions*.
 - *Bugs due to the imported internal packages must be solved by the consumer*.
 
-The recommended way to include an utility jar is getting a released version from the [Eclipse repo](https://repo.eclipse.org/#welcome); for example using the maven dependency plugin.
+The recommended way to include an utility jar is getting a released version from the [Eclipse repo](https://repo.eclipse.org/#view-repositories;kura-releases~browsestorage); for example using the maven dependency plugin.
 
 
 
