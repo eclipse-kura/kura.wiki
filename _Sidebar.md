@@ -14,7 +14,7 @@
 ### Kura Release Process
 - [[Kura Release Engineering]]
 - [[Kura Semantic Versioning]]
-- [[New Kura Git Workflow]]
+- [[Kura Git Workflow]]
 
 <details>
 
