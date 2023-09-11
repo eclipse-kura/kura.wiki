@@ -9,7 +9,7 @@
 ### Developer resources
 - [[Kura Github Documentation]]
 - [[Migration from Mockito 1 to Mockito 4]]
-- [[Kura Password Encryption]]
+- [[Kura Passwords Encryption]]
 
 ### Kura Release Process
 - [[Kura Release Engineering]]
