@@ -16,8 +16,14 @@
 - [[Kura Semantic Versioning]]
 - [[New Kura Git Workflow]]
 
-**Obsolete**
+<details>
+
+<summary> Obsolete </summary>
+
+
 - [[SSL Refactor concepts]]
 - [[Structured data in Drivers Assets]]
 - [[Subscribing data to in built MQTT Server and sending data to Cloud Platform (Kapua)]]
 - [[Use of jdeb in Kura]]
+
+</details>
