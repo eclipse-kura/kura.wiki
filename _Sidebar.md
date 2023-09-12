@@ -12,9 +12,9 @@
 - [[Kura Passwords Encryption]]
 
 ### Kura Release Process
-- [[Kura Release Engineering]]
-- [[Kura Semantic Versioning]]
 - [[Kura Git Workflow]]
+- [[Kura Semantic Versioning]]
+- [[Kura Release Engineering]]
 
 <details>
 
