@@ -5,6 +5,7 @@
 - [[Make Kura working with the newer versions of Eclipse]]
 
 ### Developer resources
+- [[Kura Semantic Versioning]]
 - [[Kura Github Documentation]]
 - [[Migration from Mockito 1 to Mockito 4]]
 - [[Kura Passwords Encryption]]
@@ -13,7 +14,6 @@
 
 ### Kura Release Process
 - [[Kura Git Workflow]]
-- [[Kura Semantic Versioning]]
 - [[Kura Release Engineering]]
 
 <details>
