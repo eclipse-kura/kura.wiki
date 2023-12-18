@@ -5,7 +5,6 @@
 
 ### Developer resources
 - [[Kura Github Documentation]]
-- [[Migration from Mockito 1 to Mockito 4]]
 - [[Kura Passwords Encryption]]
 - [[Adding a new bundle to Kura]]
 - [[Guidelines on importing internal packages]]
@@ -13,6 +12,7 @@
    - [[Gherkin Tests Guidelines]]
    - [[Unit Test Guidelines and Recipes]]
    - [[Integration Tests]]
+   - [[Migration from Mockito 1 to Mockito 4]]
 
 ### Kura Release Process
 - [[Kura Git Workflow]]
