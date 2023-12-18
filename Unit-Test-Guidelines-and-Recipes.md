@@ -1,5 +1,7 @@
 This document is a guideline for writing unit tests. If you are in a particular situation where these guidelines don't apply feel free to veer away from them. (Maybe contribute a new recipe?)
 
+Before moving on be sure to read our [[Gherkin Tests Guidelines]]. All our tests should follow that format.
+
 ## Rules
 
 ### Rule 1: Make sure your tests are clear and easy to read.
