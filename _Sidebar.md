@@ -10,6 +10,7 @@
 - [[Adding a new bundle to Kura]]
 - [[Guidelines on importing internal packages]]
 - [[Unit Test Guidelines and Recipes]]
+- [[Integration Tests]]
 
 ### Kura Release Process
 - [[Kura Git Workflow]]
