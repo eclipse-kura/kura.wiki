@@ -2,7 +2,6 @@
 - [[Eclipse Kura Developer Experience]]
 - [[Development Environment Tips and Tricks]]
 - [[Getting started with OSGi]]
-- [[Make Kura working with the newer versions of Eclipse]]
 
 ### Developer resources
 - [[Kura Semantic Versioning]]
