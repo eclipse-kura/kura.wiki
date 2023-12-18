@@ -4,16 +4,17 @@
 - [[Getting started with OSGi]]
 
 ### Developer resources
-- [[Kura Semantic Versioning]]
 - [[Kura Github Documentation]]
 - [[Migration from Mockito 1 to Mockito 4]]
 - [[Kura Passwords Encryption]]
 - [[Adding a new bundle to Kura]]
 - [[Guidelines on importing internal packages]]
+- [[Unit Test Guidelines and Recipes]]
 
 ### Kura Release Process
 - [[Kura Git Workflow]]
 - [[Kura Release Engineering]]
+- [[Kura Semantic Versioning]]
 
 <details>
 
