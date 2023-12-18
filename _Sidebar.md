@@ -9,6 +9,7 @@
 - [[Adding a new bundle to Kura]]
 - [[Cloud Connectors Implementation Guidelines]]
 - [[Guidelines on importing internal packages]]
+- [[Developing Kura with Apply M1 chip]]
 - **Kura testing resources**
    - [[Gherkin Tests Guidelines]]
    - [[Unit Test Guidelines and Recipes]]
