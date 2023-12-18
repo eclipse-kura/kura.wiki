@@ -7,6 +7,7 @@
 - [[Kura Github Documentation]]
 - [[Kura Passwords Encryption]]
 - [[Adding a new bundle to Kura]]
+- [[Cloud Connectors Implementation Guidelines]]
 - [[Guidelines on importing internal packages]]
 - **Kura testing resources**
    - [[Gherkin Tests Guidelines]]
