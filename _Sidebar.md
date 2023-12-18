@@ -10,6 +10,7 @@
 - [[Adding a new bundle to Kura]]
 - [[Guidelines on importing internal packages]]
 - [[Unit Test Guidelines and Recipes]]
+- [[Gherkin Tests Guidelines]]
 - [[Integration Tests]]
 
 ### Kura Release Process
