@@ -10,6 +10,7 @@
 - [[Cloud Connectors Implementation Guidelines]]
 - [[Guidelines on importing internal packages]]
 - [[Developing Kura with Apply M1 chip]]
+- [[Version upticking]]
 - **Kura testing resources**
    - [[Gherkin Tests Guidelines]]
    - [[Unit Test Guidelines and Recipes]]
@@ -19,6 +20,7 @@
 ### Kura Release Process
 - [[Kura Git Workflow]]
 - [[Kura Release Engineering]]
+- [[Kura Release notes generation]]
 - [[Kura Semantic Versioning]]
 
 <details>
