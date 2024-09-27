@@ -1,1 +1,1 @@
-User Documentation: [https://eclipse.github.io/kura/](https://eclipse.github.io/kura/). Found a problem? Open a [new issue](https://github.com/eclipse/kura/issues/new/choose) or [start a discussion](https://github.com/eclipse/kura/discussions/new/choose).
+User Documentation: [https://eclipse-kura.github.io/kura/](https://eclipse-kura.github.io/kura/). Found a problem? Open a [new issue](https://github.com/eclipse-kura/kura/issues/new/choose) or [start a discussion](https://github.com/eclipse-kura/kura/discussions/new/choose).
