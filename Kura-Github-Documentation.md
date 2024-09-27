@@ -1,8 +1,8 @@
 # Kura documentation
 
-Our current documentation sources are stored in the [docs-develop](https://github.com/eclipse/kura/tree/docs-develop) branch and published through the [gh-pages](https://github.com/eclipse/kura/tree/gh-pages) branch.
+Our current documentation sources are stored in the [docs-develop](https://github.com/eclipse-kura/kura/tree/docs-develop) branch and published through the [gh-pages](https://github.com/eclipse-kura/kura/tree/gh-pages) branch.
 
-You can navigate the documentation at: [https://eurotech.github.io/docs-guide](https://eurotech.github.io/docs-guide)
+You can navigate the documentation at: [http://eclipse-kura.github.io/kura/](http://eclipse-kura.github.io/kura/)
 
 We're using several tools for building Kura User Documentation:
 - [mkdocs](https://www.mkdocs.org/): the main tool to generate the static website
