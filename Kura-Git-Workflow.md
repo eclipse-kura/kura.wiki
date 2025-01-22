@@ -5,7 +5,7 @@ While this model seems reasonable on the paper, in practice it is cumbersome, er
 The flaws of the GitFlow branching model are addressed in [this anti-GitFlow article](http://endoflineblog.com/gitflow-considered-harmful) and its [follow-up](http://endoflineblog.com/follow-up-to-gitflow-considered-harmful).
 The article proposes a simplified Git workflow which differs from the GitFlow model only on two fundamental aspects:
 
-1. There is no _develop_ branch. All the development is made on the _master_ branch
+1. There is only one eternal branch (in our case the _develop_ branch). All the development is made on the _develop_ branch
 2. Artifacts are released from the head of the _release_ branch and the release tag is applied to the head of the _release_ branch
 
 # Kura QA and Release Using the GitFlow Model
@@ -57,5 +57,6 @@ To support the new workflow we need a minimum of three jobs:
 On Eclipse Hudson the _kura-release_ job can use the [Clone Workspace SCM Plugin](http://wiki.hudson-ci.org/display/HUDSON/Clone+Workspace+SCM+Plugin) to only publish/deploy the release candidate artifacts of the last _kura-release-candidate_ build 
 
 # Differences with the Anti-GitFlow Model
-As suggested by Marko Erker we could slightly deviate from the anti-Gitflow model by using the develop branch instead of the master branch. This makes sense because the develop branch has always been used for the next development cycle and people is accustomed to using this branch.
-With this approach the master branch will basically die.
+To guarantee the most stable experience for our users, the Kura development team decided to deviate from the anti-Gitflow model in one fundamental way: the _release_ branch **won't be merged** on the _develop_ branch at the end of the release process and continue to live as a "maintenance" branch. This allows us to keep working on the _develop_ branch and, in case the need might arise, backport changes to the _release_ branches allowing for a streamlined release process for hotfixes and patches. 
+
+As a result the Kura Gitflow model will have multiple "eternal" branches: the _develop_ branch and the _release_ (i.e maintenance) branches.
