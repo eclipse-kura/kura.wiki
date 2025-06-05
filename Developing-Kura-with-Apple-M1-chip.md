@@ -22,7 +22,10 @@ index e3348154e..c44cdf6e4 100644
                  <executions>
                      <execution>
 ```
+Indeed, the `aarch64` executable is present on the gprc repo, but it's a copy of the `x86_64` version. So, to make the build work, install Rosetta [1] and leave the pom file as is. The maven plugin will download the `x86_64` version and run it using Rosetta.
 
 ### Eclipse not starting
  
 See [https://stackoverflow.com/questions/70725347/the-application-eclipse-can-t-be-opened-macos-monterey](https://stackoverflow.com/questions/70725347/the-application-eclipse-can-t-be-opened-macos-monterey)
+
+[1]: to install Rosetta use: `softwareupdate --install-rosetta`
