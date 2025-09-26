@@ -70,5 +70,3 @@ Since step and scenario methods are not allowed to return any value, it is somet
 The Gherkin reference: [https://cucumber.io/docs/gherkin/reference/](https://cucumber.io/docs/gherkin/reference/)
 
 Example unit test implementation: [https://github.com/eclipse/kura/blob/develop/kura/test/org.eclipse.kura.log.filesystem.provider.test/src/test/java/org/eclipse/kura/log/filesystem/provider/FilesystemLogProviderTest.java](https://github.com/eclipse/kura/blob/develop/kura/test/org.eclipse.kura.log.filesystem.provider.test/src/test/java/org/eclipse/kura/log/filesystem/provider/FilesystemLogProviderTest.java)
-
-Example integration test implementation: [https://github.com/eurotech/com.eurotech.framework.modbus/blob/feature_abb-scale-offset/tests/org.eclipse.kura.driver.modbus.provider.test/src/main/java/org/eclipse/kura/driver/modbus/provider/test/ScaleOffsetTest.java](https://github.com/eurotech/com.eurotech.framework.modbus/blob/feature_abb-scale-offset/tests/org.eclipse.kura.driver.modbus.provider.test/src/main/java/org/eclipse/kura/driver/modbus/provider/test/ScaleOffsetTest.java)
