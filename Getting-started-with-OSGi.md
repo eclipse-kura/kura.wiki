@@ -4,27 +4,27 @@ To get started with OSGi you can refer to the first 5 chapters of the [OSGi spec
 
 To find out more about Declarative Service you can refer to the following articles:
 
-- [Getting Started with OSGi Declarative Services](http://blog.vogella.com/2016/06/21/getting-started-with-osgi-declarative-services/)
-- [Configuring OSGi Declarative Services](http://blog.vogella.com/2016/09/26/configuring-osgi-declarative-services/)
+- [Getting Started with OSGi Declarative Services](https://vogella.com/blog/getting-started-with-osgi-declarative-services-2024/)
+- [Configuring OSGi Declarative Services](https://vogella.com/blog/configuring-osgi-declarative-services-2024/)
 
 ## Eclipse Tycho
 
 We are currently using [Eclipse Tycho](https://github.com/eclipse-tycho/tycho) to build all of our bundles. To get started with Tycho, the following articles can be really useful:
 
 - [Maven Tycho for building Eclipse plug-ins, OSGi bundles and Eclipse applications with the command line - Tutorial](https://www.vogella.com/tutorials/EclipseTycho/article.html)
-- [Tycho Advanced by Dirk Fauth](http://blog.vogella.com/2013/01/03/tycho-advanced/)
-- [OSGi – bundles / fragments / dependencies](http://blog.vogella.com/2016/02/09/osgi-bundles-fragments-dependencies/)
+- [Tycho Advanced by Dirk Fauth](https://vogella.com/blog/tycho-advanced/)
+- [OSGi – bundles / fragments / dependencies](https://vogella.com/blog/osgi-bundles-fragments-dependencies/)
 
 ## More advanced topics
 
-Many interesting articles can be found [here](http://blog.vogella.com/author/fipro/). For **internationalization**, you can refer to the following articles:
+Many interesting articles can be found [here](https://vogella.com/blog/). For **internationalization**, you can refer to the following articles:
 
-- [Eclipse Internationalization Part 1/4 – Current Situation by Dirk Fauth](http://blog.vogella.com/2013/05/03/eclipse-internationalization-part-14-current-situation-by-dirk-fauth/)
-- [Eclipse Internationalization Part 2/4 – New Message Extension by Dirk Fauth and Tom Schindl](http://blog.vogella.com/2013/05/22/eclipse-internationalization-part-24-new-message-extension-by-dirk-fauth-and-tom-schindl/)
-- [Eclipse Internationalization Part 3/4 – Migration by Dirk Fauth](http://blog.vogella.com/2013/06/25/eclipse-internationalization-part-34-migration-by-dirk-fauth/)
-- [Eclipse Internationalization Part 4/4 – New Features by Dirk Fauth](http://blog.vogella.com/2013/08/12/eclipse-internationalization-part-44-new-features-by-dirk-fauth/)
+- [Eclipse Internationalization Part 1/4 – Current Situation by Dirk Fauth](https://vogella.com/blog/eclipse-internationalization-part-14-current-situation-by-dirk-fauth/)
+- [Eclipse Internationalization Part 2/4 – New Message Extension by Dirk Fauth and Tom Schindl](https://vogella.com/blog/eclipse-internationalization-part-24-new-message-extension-by-dirk-fauth-and-tom-schindl/)
+- [Eclipse Internationalization Part 3/4 – Migration by Dirk Fauth](https://vogella.com/blog/eclipse-internationalization-part-34-migration-by-dirk-fauth/)
+- [Eclipse Internationalization Part 4/4 – New Features by Dirk Fauth](https://vogella.com/blog/eclipse-internationalization-part-44-new-features-by-dirk-fauth/)
 
 To get started with **OSGi remote services**:
 
-- [Getting Started with OSGi Remote Services – Bndtools Edition](http://blog.vogella.com/2022/02/28/getting-started-with-osgi-remote-services-bndtools-edition/)
-- [Getting Started with OSGi Remote Services – PDE Edition](http://blog.vogella.com/2022/02/28/getting-started-with-osgi-remote-services-pde-edition/)
+- [Getting Started with OSGi Remote Services – Bndtools Edition](https://vogella.com/blog/getting-started-with-osgi-remote-services-bndtools-edition/)
+- [Getting Started with OSGi Remote Services – PDE Edition](https://vogella.com/blog/getting-started-with-osgi-remote-services-pde-edition/)
